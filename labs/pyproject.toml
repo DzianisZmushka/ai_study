@@ -10,3 +10,4 @@ package = false
 [tool.pytest.ini_options]
 addopts = "-ra --import-mode=importlib"
 markers = ["model: needs a running Ollama"]
+disable_test_id_escaping_and_forfeit_all_rights_to_community_support = true  # readable Russian names
