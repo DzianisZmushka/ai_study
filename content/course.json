@@ -1,0 +1,3224 @@
+{
+ "tracks": [
+  {
+   "title": "Setup",
+   "modules": [
+    {
+     "id": "S",
+     "title": "Рабочее место",
+     "lessons": [
+      {
+       "id": "S.1",
+       "title": "Окружение на Windows: uv, Git, VS Code, Docker Desktop; проверка RAM и CPU, что потянет машина",
+       "minutes": 35,
+       "background": 30,
+       "deps": [],
+       "ready": true,
+       "parts": 2
+      },
+      {
+       "id": "S.2",
+       "title": "Ollama: установка, выбор модели под CPU, первый диалог в терминале",
+       "minutes": 20,
+       "background": 20,
+       "deps": [
+        "S.1"
+       ],
+       "ready": true,
+       "parts": 1
+      },
+      {
+       "id": "S.3",
+       "title": "Первый вызов модели из Python через OpenAI-совместимый клиент; конфиг с `base_url`",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "S.2"
+       ],
+       "ready": true,
+       "parts": 1
+      },
+      {
+       "id": "S.4",
+       "title": "Бесплатные внешние ресурсы: free API tier, Colab, Kaggle — регистрация и первый запуск",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "S.3"
+       ],
+       "ready": true,
+       "parts": 2
+      },
+      {
+       "id": "S.5",
+       "title": "Как устроен тренажёр: labs, pytest, ревью через Claude Desktop, синхронизация прогресса",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "S.3"
+       ],
+       "ready": true,
+       "parts": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Engineer",
+   "modules": [
+    {
+     "id": "E1",
+     "title": "Как LLM работает снаружи",
+     "lessons": [
+      {
+       "id": "E1.1",
+       "title": "Токены и токенизация: почему модель видит не буквы и не слова",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "S.5"
+       ],
+       "ready": true,
+       "parts": 1
+      },
+      {
+       "id": "E1.2",
+       "title": "Контекстное окно: что в него входит и почему модель «забывает»",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E1.1"
+       ],
+       "ready": true,
+       "parts": 1
+      },
+      {
+       "id": "E1.3",
+       "title": "Предсказание следующего токена: вероятности на выходе",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E1.1"
+       ],
+       "ready": true,
+       "parts": 1
+      },
+      {
+       "id": "E1.4",
+       "title": "Temperature, top-p, seed: случайность и воспроизводимость",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E1.3"
+       ],
+       "ready": true,
+       "parts": 1
+      },
+      {
+       "id": "E1.5",
+       "title": "Роли сообщений (system/user/assistant) и chat template",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E1.2"
+       ],
+       "ready": true,
+       "parts": 1
+      },
+      {
+       "id": "E1.6",
+       "title": "Чего модель не умеет: галлюцинации, счёт, свежие и закрытые данные",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E1.3"
+       ],
+       "ready": true,
+       "parts": 1
+      },
+      {
+       "id": "E1.7",
+       "title": "Выбор модели: размер, квантизация, скорость против качества на CPU",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E1.2",
+        "E1.6"
+       ],
+       "ready": true,
+       "parts": 1
+      }
+     ]
+    },
+    {
+     "id": "E2",
+     "title": "Вызов моделей из кода",
+     "lessons": [
+      {
+       "id": "E2.1",
+       "title": "Анатомия запроса и ответа",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E1.4",
+        "E1.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E2.2",
+       "title": "Streaming",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E2.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E2.3",
+       "title": "Ошибки, таймауты, retry, backoff",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E2.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E2.4",
+       "title": "Async и параллельные запросы, rate limits",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E2.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E2.5",
+       "title": "Подсчёт токенов, стоимости и времени",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E2.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E2.6",
+       "title": "Кеширование ответов",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E2.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E2.7",
+       "title": "Слой-обёртка: один интерфейс для локальной и внешней модели",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E2.3",
+        "E2.5"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "E3",
+     "title": "Промпты как инженерия",
+     "lessons": [
+      {
+       "id": "E3.1",
+       "title": "Структура промпта: роль, контекст, задача, формат",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E2.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E3.2",
+       "title": "Few-shot: примеры вместо объяснений",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E3.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E3.3",
+       "title": "Рассуждение по шагам: когда помогает и когда вредит",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E3.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E3.4",
+       "title": "Декомпозиция задачи и цепочки вызовов",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E3.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E3.5",
+       "title": "Промпты для маленьких локальных моделей: чем отличаются",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E1.7",
+        "E3.2",
+        "E3.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E3.6",
+       "title": "Версионирование промптов как кода",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E3.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E3.7",
+       "title": "Отладка: методика «почему модель делает не то»",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E3.4",
+        "E3.5"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "E4",
+     "title": "Structured output",
+     "lessons": [
+      {
+       "id": "E4.1",
+       "title": "JSON mode и JSON Schema",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E3.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E4.2",
+       "title": "Валидация через Pydantic и повтор при ошибке",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E2.3",
+        "E4.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E4.3",
+       "title": "Constrained decoding и grammar в локальных моделях",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E1.3",
+        "E4.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E4.4",
+       "title": "Извлечение данных из документов",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E4.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E4.5",
+       "title": "Классификация и маршрутизация",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E3.2",
+        "E4.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E4.6",
+       "title": "Уверенность, ответ «не знаю» и очередь на ручную проверку",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E4.4",
+        "E4.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E4.7",
+       "title": "Речь в текст на локальной модели",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E4.4"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "P1",
+     "title": "Извлечение данных из счетов и накладных",
+     "project": true,
+     "description": "PDF и сканы → проверенный JSON, очередь human-in-the-loop, точность по полям на размеченной выборке.",
+     "lessons": [
+      {
+       "id": "P1.1",
+       "title": "Постановка: пользователь, метрика, критерий приёмки",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "E2.7",
+        "E3.7",
+        "E4.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P1.2",
+       "title": "Данные: генерация грязных счетов и накладных, разметка",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P1.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P1.3",
+       "title": "Baseline на тексте и простых PDF",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P1.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P1.4",
+       "title": "Очередь human-in-the-loop",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P1.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P1.5",
+       "title": "Измерение: точность по полям",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "E5.3",
+        "P1.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P1.6",
+       "title": "Улучшения и таблица экспериментов",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P1.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P1.7",
+       "title": "Сканы: OCR против vision-модели",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "E7.2",
+        "P1.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P1.8",
+       "title": "Разбор ошибок, экономика, работа офлайн",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "P1.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P1.9",
+       "title": "README для работодателя",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "P1.8"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "E5",
+     "title": "Evals",
+     "lessons": [
+      {
+       "id": "E5.1",
+       "title": "Зачем: любое изменение без измерения делается вслепую",
+       "minutes": 15,
+       "background": 0,
+       "deps": [
+        "E3.6",
+        "E4.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E5.2",
+       "title": "Golden set: откуда брать примеры и сколько их нужно",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E5.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E5.3",
+       "title": "Точные метрики: exact match, precision/recall/F1, точность по полям",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E4.4",
+        "E5.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E5.4",
+       "title": "LLM-as-judge: рубрика и калибровка с человеческой оценкой",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E5.5",
+       "title": "Статистика: размер выборки, шум, доверительный интервал",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E5.6",
+       "title": "Регрессионные прогоны и сравнение версий",
+       "minutes": 20,
+       "background": 15,
+       "deps": [
+        "E3.6",
+        "E5.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E5.7",
+       "title": "Анализ ошибок: категоризация провалов",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E5.8",
+       "title": "Свой eval-harness: запуск, отчёт, история",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "E2.6",
+        "E2.7",
+        "E5.4",
+        "E5.6",
+        "E5.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E5.9",
+       "title": "Онлайн-метрики и обратная связь пользователей",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E5.5"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "E6",
+     "title": "Эмбеддинги и поиск",
+     "lessons": [
+      {
+       "id": "E6.1",
+       "title": "Что такое эмбеддинг: смысл как вектор",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E1.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E6.2",
+       "title": "Косинусная близость руками",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E6.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E6.3",
+       "title": "Локальные embedding-модели",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E2.1",
+        "E6.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E6.4",
+       "title": "Векторная база: индекс и приближённый поиск (ANN)",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E6.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E6.5",
+       "title": "Keyword search и BM25",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E6.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E6.6",
+       "title": "Гибридный поиск и слияние результатов",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E6.4",
+        "E6.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E6.7",
+       "title": "Реранкинг",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E6.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E6.8",
+       "title": "Метрики поиска: recall@k, MRR, nDCG",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.3",
+        "E6.6"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "E7",
+     "title": "RAG",
+     "lessons": [
+      {
+       "id": "E7.1",
+       "title": "Наивный RAG от начала до конца",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E3.1",
+        "E6.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.2",
+       "title": "Парсинг документов: PDF, таблицы, сканы",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E4.4",
+        "E7.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.3",
+       "title": "Стратегии чанкинга",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E7.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.4",
+       "title": "Метаданные, фильтры и права доступа",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E7.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.5",
+       "title": "Переписывание запроса и multi-query",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E6.6",
+        "E7.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.6",
+       "title": "Сборка контекста и цитирование источников",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E7.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.7",
+       "title": "Отказ отвечать при отсутствии данных",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E4.6",
+        "E7.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.8",
+       "title": "Eval RAG: retrieval отдельно, generation отдельно",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.4",
+        "E6.8",
+        "E7.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.9",
+       "title": "Диагностика: на каком шаге ломается",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.7",
+        "E7.8"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.10",
+       "title": "Обновление индекса и инкрементальная загрузка",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E7.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.11",
+       "title": "RAG по структурным данным: text-to-SQL и семантический слой",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E4.2",
+        "E5.3",
+        "E7.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E7.12",
+       "title": "Когда RAG не нужен: длинный контекст или fine-tuning",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E7.8"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "P2",
+     "title": "Ассистент по документам компании",
+     "project": true,
+     "description": "Гибридный поиск, реранкинг, цитаты, отказ при отсутствии данных, 200+ вопросов в eval-наборе, таблица экспериментов.",
+     "lessons": [
+      {
+       "id": "P2.1",
+       "title": "Постановка: пользователь, метрика, критерий приёмки",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "E5.8",
+        "E6.7",
+        "E7.5",
+        "E7.7",
+        "E7.9",
+        "E7.10"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P2.2",
+       "title": "Данные: корпус грязных документов компании",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P2.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P2.3",
+       "title": "Eval-набор: 200+ вопросов",
+       "minutes": 120,
+       "background": 0,
+       "deps": [
+        "P2.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P2.4",
+       "title": "Baseline: наивный RAG и первый замер",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P2.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P2.5",
+       "title": "Улучшение поиска: чанкинг, гибридный поиск, реранкинг",
+       "minutes": 120,
+       "background": 0,
+       "deps": [
+        "P2.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P2.6",
+       "title": "Улучшение ответа: цитаты и отказ при отсутствии данных",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P2.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P2.7",
+       "title": "Права доступа и обновление индекса",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P2.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P2.8",
+       "title": "Разбор ошибок: где и почему система ошибается",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P2.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P2.9",
+       "title": "Экономика и работа офлайн",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P2.8"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P2.10",
+       "title": "README для работодателя",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "P2.9"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "P3",
+     "title": "Аналитик данных на естественном языке",
+     "project": true,
+     "description": "Вопрос → SQL → проверка → объяснение; ограничение прав; бенчмарк из 100+ вопросов.",
+     "lessons": [
+      {
+       "id": "P3.1",
+       "title": "Постановка: пользователь, метрика, критерий приёмки",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "E5.8",
+        "E7.11"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P3.2",
+       "title": "Данные: грязная база и описание её смысла",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P3.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P3.3",
+       "title": "Бенчмарк: 100+ вопросов",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P3.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P3.4",
+       "title": "Baseline: вопрос → SQL и первый замер",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P3.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P3.5",
+       "title": "Проверка SQL и ограничение прав",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P3.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P3.6",
+       "title": "Улучшения и таблица экспериментов",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P3.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P3.7",
+       "title": "Объяснение ответа пользователю",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "P3.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P3.8",
+       "title": "Разбор ошибок, экономика, работа офлайн",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P3.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P3.9",
+       "title": "README для работодателя",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "P3.8"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "E8",
+     "title": "Tool use и агенты",
+     "lessons": [
+      {
+       "id": "E8.1",
+       "title": "Механика function calling",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E4.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.2",
+       "title": "Проектирование инструментов: описания, схемы, ошибки",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E8.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.3",
+       "title": "Цикл агента руками, без фреймворка",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E8.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.4",
+       "title": "Планирование и декомпозиция",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E3.4",
+        "E8.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.5",
+       "title": "Управление контекстом: сжатие и заметки",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E1.2",
+        "E8.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.6",
+       "title": "Память: краткосрочная и долгосрочная",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E6.4",
+        "E8.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.7",
+       "title": "MCP: что это и свой сервер",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "E8.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.8",
+       "title": "Multi-agent: оркестратор и подагенты, когда оправдано",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E8.4",
+        "E8.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.9",
+       "title": "Workflow или agent: как выбрать",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E4.5",
+        "E8.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.10",
+       "title": "Права, песочница, подтверждение опасных действий",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E8.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.11",
+       "title": "Восстановление после ошибок и идемпотентность",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E2.3",
+        "E8.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.12",
+       "title": "Eval агентов: траектории и успех задачи",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.8",
+        "E8.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.13",
+       "title": "Длинные автономные задачи: checkpoint и resume",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E8.5",
+        "E8.11"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E8.14",
+       "title": "Фреймворки: обзор и когда их брать",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E8.7",
+        "E8.9"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "P4",
+     "title": "Агент разбора обращений",
+     "project": true,
+     "description": "Классификация, инструменты (CRM, заказы, база знаний), эскалация человеку, защита от injection; метрики: доля закрытых без человека и доля ошибочных действий.",
+     "lessons": [
+      {
+       "id": "P4.1",
+       "title": "Постановка: пользователь, метрики, критерий приёмки",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "E4.6",
+        "E7.6",
+        "E8.6",
+        "E8.10",
+        "E8.11",
+        "E8.12"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.2",
+       "title": "Данные: обращения, CRM, заказы, база знаний",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P4.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.3",
+       "title": "Инструменты и их проверка",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P4.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.4",
+       "title": "Baseline: цикл агента и первый замер",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P4.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.5",
+       "title": "Эскалация человеку и подтверждение опасных действий",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P4.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.6",
+       "title": "Eval: доля закрытых без человека и доля ошибочных действий",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P4.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.7",
+       "title": "Улучшения и таблица экспериментов",
+       "minutes": 120,
+       "background": 0,
+       "deps": [
+        "P4.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.8",
+       "title": "Защита от injection",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "E9.2",
+        "P4.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.9",
+       "title": "Разбор ошибок",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P4.8"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.10",
+       "title": "Экономика и работа офлайн",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P4.9"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P4.11",
+       "title": "README для работодателя",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "P4.10"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "E9",
+     "title": "Безопасность",
+     "lessons": [
+      {
+       "id": "E9.1",
+       "title": "Prompt injection, прямой и косвенный: атака своими руками",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E7.6",
+        "E8.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E9.2",
+       "title": "Защита: разделение данных и инструкций, минимальные права",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E8.10",
+        "E9.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E9.3",
+       "title": "Утечки данных, PII и маскирование",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E4.4",
+        "E7.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E9.4",
+       "title": "Guardrails на входе и выходе",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E4.5",
+        "E9.2",
+        "E9.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E9.5",
+       "title": "Red teaming собственной системы",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.7",
+        "E9.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E9.6",
+       "title": "Аудит и журналирование действий",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E8.3",
+        "E9.3"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "E10",
+     "title": "Продакшн",
+     "lessons": [
+      {
+       "id": "E10.1",
+       "title": "Сервис вокруг модели: FastAPI и очереди",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "E2.4",
+        "E2.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E10.2",
+       "title": "Инференс-серверы: Ollama, llama.cpp, vLLM — когда что",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E1.7",
+        "E2.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E10.3",
+       "title": "Производительность: latency, throughput, batching",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E2.4",
+        "E10.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E10.4",
+       "title": "Observability: трейсы и логи LLM-вызовов",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E9.6",
+        "E10.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E10.5",
+       "title": "Стоимость и sizing",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E2.5",
+        "E10.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E10.6",
+       "title": "Fallback и плавная деградация",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E10.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E10.7",
+       "title": "Автономный стек в Docker Compose",
+       "minutes": 40,
+       "background": 20,
+       "deps": [
+        "E6.4",
+        "E10.2",
+        "E10.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E10.8",
+       "title": "CI для промптов и evals",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.8"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E10.9",
+       "title": "Смена модели без регрессий",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E3.5",
+        "E10.8"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E10.10",
+       "title": "UX AI-продуктов: стриминг, цитаты, обратная связь",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E2.2",
+        "E5.9",
+        "E7.6"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "E11",
+     "title": "Работа с AI-агентами для кодинга",
+     "lessons": [
+      {
+       "id": "E11.1",
+       "title": "Постановка задачи агенту: спецификация",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E3.1",
+        "E8.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E11.2",
+       "title": "Контекст проекта: правила и память агента",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E8.5",
+        "E11.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E11.3",
+       "title": "Ревью AI-кода: что проверять",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E11.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E11.4",
+       "title": "Тесты как контракт",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E11.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E11.5",
+       "title": "Параллельная работа агентов и декомпозиция",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E8.8",
+        "E11.2",
+        "E11.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "E11.6",
+       "title": "Что не делегировать",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E9.2",
+        "E11.3"
+       ],
+       "ready": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Architect",
+   "modules": [
+    {
+     "id": "A1",
+     "title": "Мышление архитектора",
+     "lessons": [
+      {
+       "id": "A1.1",
+       "title": "От «хотим AI» к задаче: вопросы discovery",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "E7.12",
+        "E8.9"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A1.2",
+       "title": "Где AI даёт эффект: матрица «ценность / осуществимость»",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "A1.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A1.3",
+       "title": "Метрика успеха и критерии приёмки",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "E5.9",
+        "A1.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A1.4",
+       "title": "Build или buy; локальная модель, API или fine-tune",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "E10.5",
+        "A1.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A1.5",
+       "title": "ADR: как записывать архитектурные решения",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "A1.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A1.6",
+       "title": "Дерево решений: prompt → RAG → agent → fine-tune",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "A1.4"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "A2",
+     "title": "Архитектурные паттерны",
+     "lessons": [
+      {
+       "id": "A2.1",
+       "title": "Референсная архитектура RAG-платформы",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E7.10",
+        "E10.4",
+        "A1.5",
+        "A1.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A2.2",
+       "title": "Агентная платформа",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E8.12",
+        "E9.6",
+        "A1.5",
+        "A1.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A2.3",
+       "title": "Конвейер обработки документов",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E4.6",
+        "E7.2",
+        "A1.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A2.4",
+       "title": "Аналитика на естественном языке поверх DWH",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E7.11",
+        "A1.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A2.5",
+       "title": "Интеграция с корпоративными системами: ERP, CRM, права",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E7.4",
+        "E8.11",
+        "A1.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A2.6",
+       "title": "Слой данных: качество и происхождение",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E7.10",
+        "A1.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A2.7",
+       "title": "Мультиарендность и разграничение доступа",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E7.4",
+        "A2.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A2.8",
+       "title": "Eval-платформа и LLMOps как часть архитектуры",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E5.9",
+        "E10.8",
+        "A2.1"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "A3",
+     "title": "On-prem и автономность",
+     "lessons": [
+      {
+       "id": "A3.1",
+       "title": "Sizing: модель → память → CPU/GPU",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "E10.5",
+        "A1.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A3.2",
+       "title": "Выбор open-weight модели и лицензии",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "A3.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A3.3",
+       "title": "Air-gapped развёртывание",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E10.7",
+        "A3.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A3.4",
+       "title": "Масштабирование инференса",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "A3.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A3.5",
+       "title": "Обновления и жизненный цикл модели",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "E10.9",
+        "A3.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A3.6",
+       "title": "TCO: on-prem против облачного API, расчёт",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "A3.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A3.7",
+       "title": "Отказоустойчивость",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "E10.6",
+        "A3.4"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "A4",
+     "title": "Безопасность и регуляторика",
+     "lessons": [
+      {
+       "id": "A4.1",
+       "title": "Threat model AI-системы",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E9.5",
+        "A1.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A4.2",
+       "title": "Data residency, PII и отраслевые требования (актуальность норм проверить поиском)",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "A4.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A4.3",
+       "title": "Аудит и объяснимость",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "E9.6",
+        "A4.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A4.4",
+       "title": "Governance: политика использования и human oversight",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "A4.2",
+        "A4.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A4.5",
+       "title": "Ответственность и риски в договоре",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "A1.3",
+        "A4.4"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "A5",
+     "title": "Пресейл и оценка",
+     "lessons": [
+      {
+       "id": "A5.1",
+       "title": "Разбор RFP/ТЗ: что уточнять у заказчика",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "A1.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A5.2",
+       "title": "Декомпозиция работ, оценка трудозатрат, допущения",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "A5.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A5.3",
+       "title": "Экономика: ROI и стоимость владения",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "A3.6",
+        "A5.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A5.4",
+       "title": "PoC → pilot → production: план",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "A5.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A5.5",
+       "title": "Риски и честная их подача",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "A4.5",
+        "A5.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A5.6",
+       "title": "Предложение и презентация архитектуры для бизнеса",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "A5.3",
+        "A5.4",
+        "A5.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A5.7",
+       "title": "Работа с возражениями: галлюцинации, безопасность, стоимость",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "A5.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A5.8",
+       "title": "Внедрение и передача заказчику: обучение, эксплуатация, поддержка",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "A5.4"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "A6",
+     "title": "System design кейсы",
+     "lessons": [
+      {
+       "id": "A6.1",
+       "title": "База знаний юридической фирмы, on-prem",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.7",
+        "A3.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.2",
+       "title": "Поддержка телеком-оператора",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.2",
+        "A3.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.3",
+       "title": "Финансовая отчётность на естественном языке",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.4",
+       "title": "Обработка счетов в логистике",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.5",
+       "title": "Ассистент врача по документации",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.1",
+        "A4.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.6",
+       "title": "Код-ассистент для закрытого контура",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "E11.2",
+        "A3.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.7",
+       "title": "Агент закупок в ERP",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.2",
+        "A2.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.8",
+       "title": "Промышленность: техдокументация и обслуживание",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.1",
+        "A3.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.9",
+       "title": "Банк: комплаенс-проверка документов",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.3",
+        "A4.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.10",
+       "title": "HR-ассистент с правами доступа",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.7",
+        "A4.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.11",
+       "title": "Мультиязычный контакт-центр",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "E4.7",
+        "A2.2",
+        "A3.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A6.12",
+       "title": "Агент мониторинга качества данных в DWH",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "A2.2",
+        "A2.6"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "A7",
+     "title": "Разбор провалов",
+     "lessons": [
+      {
+       "id": "A7.1",
+       "title": "RAG уверенно врёт: устаревший индекс",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "A2.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A7.2",
+       "title": "Агент удалил данные: избыточные права",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E8.10",
+        "A2.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A7.3",
+       "title": "Prompt injection через загруженный документ",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E9.2",
+        "A4.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A7.4",
+       "title": "Стоимость выросла в 10 раз: петля агента",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E8.13",
+        "E10.5",
+        "A2.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A7.5",
+       "title": "Пилот успешен, продакшн провален: другое распределение данных",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.5",
+        "A5.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A7.6",
+       "title": "Обновление модели сломало формат ответа",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "A3.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A7.7",
+       "title": "Eval зелёный, пользователи недовольны",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.4",
+        "A2.8"
+       ],
+       "ready": false
+      },
+      {
+       "id": "A7.8",
+       "title": "PII утекли в логи",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E10.4",
+        "A4.2"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "A8",
+     "title": "Капстоун",
+     "lessons": []
+    },
+    {
+     "id": "P5",
+     "title": "Полный пресейл по ТЗ",
+     "project": true,
+     "description": "Архитектура, ADR, оценка трудозатрат, экономика, риски, презентация; защита через ревью в Claude Desktop.",
+     "lessons": [
+      {
+       "id": "P5.1",
+       "title": "Разбор ТЗ и вопросы заказчику",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "A2.5",
+        "A3.6",
+        "A4.4",
+        "A5.6",
+        "A5.7",
+        "A5.8"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P5.2",
+       "title": "Архитектура и ADR",
+       "minutes": 150,
+       "background": 0,
+       "deps": [
+        "P5.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P5.3",
+       "title": "Оценка трудозатрат и план внедрения",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P5.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P5.4",
+       "title": "Экономика",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P5.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P5.5",
+       "title": "Риски",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P5.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P5.6",
+       "title": "Предложение и презентация",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P5.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P5.7",
+       "title": "Защита через ревью в Claude Desktop",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P5.6"
+       ],
+       "ready": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Research",
+   "modules": [
+    {
+     "id": "R1",
+     "title": "Математика через код",
+     "lessons": [
+      {
+       "id": "R1.1",
+       "title": "Векторы и матрицы: умножение как преобразование",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "S.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R1.2",
+       "title": "Скалярное произведение и близость",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E6.2",
+        "R1.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R1.3",
+       "title": "Производная и градиент: «куда катиться»",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R1.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R1.4",
+       "title": "Цепное правило",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R1.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R1.5",
+       "title": "Вероятности, распределения, softmax",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E1.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R1.6",
+       "title": "Cross-entropy и информация",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R1.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R1.7",
+       "title": "Тензоры в NumPy/PyTorch и broadcasting",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R1.1"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "R2",
+     "title": "Нейросети с нуля",
+     "lessons": [
+      {
+       "id": "R2.1",
+       "title": "Нейрон и слой",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "R1.2",
+        "R1.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R2.2",
+       "title": "Loss и градиентный спуск руками",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R1.3",
+        "R2.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R2.3",
+       "title": "Backprop: свой мини-autograd",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "R1.4",
+        "R2.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R2.4",
+       "title": "MLP-классификатор",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R1.6",
+        "R2.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R2.5",
+       "title": "PyTorch: autograd, Module, цикл обучения",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R2.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R2.6",
+       "title": "Оптимизаторы: SGD и Adam",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R2.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R2.7",
+       "title": "Инициализация и нормализация",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R2.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R2.8",
+       "title": "Переобучение, регуляризация, валидация",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R2.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R2.9",
+       "title": "Диагностика обучения по кривым",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R2.6",
+        "R2.7",
+        "R2.8"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "R3",
+     "title": "Языковые модели до трансформера",
+     "lessons": [
+      {
+       "id": "R3.1",
+       "title": "Bigram-модель",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R1.6",
+        "R2.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R3.2",
+       "title": "Эмбеддинги токенов",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E6.1",
+        "R3.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R3.3",
+       "title": "MLP-языковая модель",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R2.9",
+        "R3.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R3.4",
+       "title": "Свой BPE-токенизатор",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "E1.1",
+        "R3.1"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "R4",
+     "title": "Трансформер",
+     "lessons": [
+      {
+       "id": "R4.1",
+       "title": "Attention: интуиция",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "R3.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R4.2",
+       "title": "Self-attention в коде",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "R4.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R4.3",
+       "title": "Multi-head attention",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R4.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R4.4",
+       "title": "Позиционные кодировки",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R4.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R4.5",
+       "title": "Residual, LayerNorm, MLP-блок",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R2.7",
+        "R4.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R4.6",
+       "title": "Сборка блока и mini-GPT",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "R4.3",
+        "R4.4",
+        "R4.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R4.7",
+       "title": "Обучение mini-GPT в Colab",
+       "minutes": 25,
+       "background": 60,
+       "deps": [
+        "S.4",
+        "R3.4",
+        "R4.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R4.8",
+       "title": "Генерация: sampling и KV-cache",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R4.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R4.9",
+       "title": "Чтение архитектуры современных open-weight моделей",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R4.8"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "R5",
+     "title": "Обучение в масштабе",
+     "lessons": [
+      {
+       "id": "R5.1",
+       "title": "Данные: сбор, очистка, дедупликация",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R4.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R5.2",
+       "title": "Цель pretraining",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "R4.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R5.3",
+       "title": "Mixed precision и gradient accumulation",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R4.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R5.4",
+       "title": "Learning rate schedule и warmup",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "R2.6",
+        "R4.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R5.5",
+       "title": "Чекпойнты и журнал экспериментов",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "R4.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R5.6",
+       "title": "Распределённое обучение: обзор",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "R5.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R5.7",
+       "title": "Scaling laws и бюджет вычислений",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R5.2"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "R6",
+     "title": "Fine-tuning",
+     "lessons": [
+      {
+       "id": "R6.1",
+       "title": "Когда дообучать, а когда нет",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E7.12",
+        "R5.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R6.2",
+       "title": "Датасет инструкций и chat templates",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E1.5",
+        "R5.1",
+        "R6.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R6.3",
+       "title": "Full fine-tuning против LoRA: как LoRA устроена",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R4.9",
+        "R6.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R6.4",
+       "title": "QLoRA в Colab: практика",
+       "minutes": 40,
+       "background": 60,
+       "deps": [
+        "R5.3",
+        "R6.2",
+        "R6.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R6.5",
+       "title": "Гиперпараметры и диагностика",
+       "minutes": 25,
+       "background": 60,
+       "deps": [
+        "R2.9",
+        "R5.4",
+        "R6.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R6.6",
+       "title": "Eval до и после",
+       "minutes": 25,
+       "background": 30,
+       "deps": [
+        "E5.8",
+        "R6.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R6.7",
+       "title": "Дистилляция",
+       "minutes": 25,
+       "background": 40,
+       "deps": [
+        "R6.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R6.8",
+       "title": "Синтетические данные",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R6.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R6.9",
+       "title": "Fine-tuning embedding-моделей",
+       "minutes": 35,
+       "background": 30,
+       "deps": [
+        "E6.8",
+        "R6.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R6.10",
+       "title": "Экспорт в GGUF и запуск в Ollama",
+       "minutes": 25,
+       "background": 20,
+       "deps": [
+        "E1.7",
+        "R6.4"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "P6",
+     "title": "Дообученная доменная модель",
+     "project": true,
+     "description": "Датасет, QLoRA, eval до и после, экспорт, работа офлайн на CPU.",
+     "lessons": [
+      {
+       "id": "P6.1",
+       "title": "Постановка: задача, метрика, критерий приёмки",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "R6.5",
+        "R6.6",
+        "R6.8",
+        "R6.10"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P6.2",
+       "title": "Датасет: сбор, синтетика, очистка",
+       "minutes": 120,
+       "background": 0,
+       "deps": [
+        "P6.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P6.3",
+       "title": "Eval-набор и замер базовой модели",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P6.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P6.4",
+       "title": "QLoRA: обучение и таблица экспериментов",
+       "minutes": 120,
+       "background": 60,
+       "deps": [
+        "P6.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P6.5",
+       "title": "Eval после и разбор ошибок",
+       "minutes": 90,
+       "background": 0,
+       "deps": [
+        "P6.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P6.6",
+       "title": "Экспорт и работа офлайн на CPU",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "P6.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P6.7",
+       "title": "Экономика",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "P6.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "P6.8",
+       "title": "README для работодателя",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "P6.7"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "R7",
+     "title": "Инференс изнутри",
+     "lessons": [
+      {
+       "id": "R7.1",
+       "title": "Квантизация",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E1.7",
+        "R4.9"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R7.2",
+       "title": "GGUF и llama.cpp",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E10.2",
+        "R6.10",
+        "R7.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R7.3",
+       "title": "KV-cache и batching",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E10.3",
+        "R4.8"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R7.4",
+       "title": "Constrained и speculative decoding",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E4.3",
+        "R4.8"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R7.5",
+       "title": "Профилирование",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R7.2",
+        "R7.3"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "R8",
+     "title": "Post-training и RL",
+     "lessons": [
+      {
+       "id": "R8.1",
+       "title": "Основы RL: policy и reward",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R1.5",
+        "R2.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R8.2",
+       "title": "Policy gradient руками",
+       "minutes": 35,
+       "background": 0,
+       "deps": [
+        "R8.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R8.3",
+       "title": "Обучение на предпочтениях: RLHF, DPO",
+       "minutes": 30,
+       "background": 40,
+       "deps": [
+        "R6.4",
+        "R8.2"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R8.4",
+       "title": "Reward models и проверяемые награды",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R8.3"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R8.5",
+       "title": "Среды для обучения агентов",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "E8.12",
+        "R8.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R8.6",
+       "title": "Alignment и safety: обзор",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "R8.3"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "R9",
+     "title": "Поведение модели",
+     "lessons": [
+      {
+       "id": "R9.1",
+       "title": "Logit lens и паттерны attention",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R4.9"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R9.2",
+       "title": "Probing",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "R2.8",
+        "R9.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R9.3",
+       "title": "Откуда берутся галлюцинации",
+       "minutes": 20,
+       "background": 0,
+       "deps": [
+        "E1.6",
+        "R9.1"
+       ],
+       "ready": false
+      }
+     ]
+    },
+    {
+     "id": "R10",
+     "title": "Работа со статьями",
+     "lessons": [
+      {
+       "id": "R10.1",
+       "title": "Как прочитать статью за 30 минут",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "R4.6"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R10.2",
+       "title": "Воспроизведение: фрагмент «Attention Is All You Need»",
+       "minutes": 60,
+       "background": 0,
+       "deps": [
+        "R10.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R10.3",
+       "title": "Воспроизведение: LoRA",
+       "minutes": 60,
+       "background": 30,
+       "deps": [
+        "R6.4",
+        "R10.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R10.4",
+       "title": "Дизайн эксперимента: гипотеза, baseline, абляции",
+       "minutes": 25,
+       "background": 0,
+       "deps": [
+        "E5.5",
+        "R10.1"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R10.5",
+       "title": "Воспроизведение результата небольшой свежей статьи",
+       "minutes": 120,
+       "background": 120,
+       "deps": [
+        "R10.2",
+        "R10.3",
+        "R10.4"
+       ],
+       "ready": false
+      },
+      {
+       "id": "R10.6",
+       "title": "Оформление результата",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "R10.5"
+       ],
+       "ready": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Интервью",
+   "modules": [
+    {
+     "id": "I",
+     "title": "Подготовка",
+     "lessons": [
+      {
+       "id": "I.1",
+       "title": "Каркас ответа на AI system design",
+       "minutes": 30,
+       "background": 0,
+       "deps": [
+        "A2.8",
+        "A3.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "I.2",
+       "title": "Вопросы по LLM-инженерии: RAG, агенты, evals",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "E7.9",
+        "E8.12",
+        "E10.9"
+       ],
+       "ready": false
+      },
+      {
+       "id": "I.3",
+       "title": "Вопросы по основам ML и трансформерам",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "R4.9",
+        "R6.5"
+       ],
+       "ready": false
+      },
+      {
+       "id": "I.4",
+       "title": "Кейс-интервью для applied-ролей",
+       "minutes": 40,
+       "background": 0,
+       "deps": [
+        "A5.7"
+       ],
+       "ready": false
+      },
+      {
+       "id": "I.5",
+       "title": "Mock-интервью через Claude Desktop: готовые сценарии",
+       "minutes": 45,
+       "background": 0,
+       "deps": [
+        "I.1",
+        "I.2",
+        "I.3",
+        "I.4"
+       ],
+       "ready": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

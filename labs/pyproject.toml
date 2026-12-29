@@ -1,0 +1,12 @@
+[project]
+name = "ai-trainer-labs"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["openai>=2", "pytest>=8", "tokenizers>=0.21,<1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+addopts = "-ra --import-mode=importlib"
+markers = ["model: needs a running Ollama"]

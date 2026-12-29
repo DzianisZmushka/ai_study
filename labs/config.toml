@@ -1,0 +1,12 @@
+# Switch the whole course to another provider by changing this one line.
+active = "local"
+
+[profiles.local]
+base_url = "http://localhost:11434/v1"
+model = "main"                 # role from content/stack.json: small, main, main_q4, strong
+extra = { reasoning_effort = "none" }  # no hidden reasoning: fast answers on CPU
+
+[profiles.groq]
+base_url = "https://api.groq.com/openai/v1"
+model = "openai/gpt-oss-20b"
+api_key_env = "GROQ_API_KEY"

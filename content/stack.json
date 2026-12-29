@@ -1,0 +1,88 @@
+{
+  "checked": "2026-12-29",
+  "how_to_update": "Проверь источники, поправь значения и дату checked. Уроки подставляют значения через {{путь.к.полю}}, labs читают models.*.tag.",
+  "ollama": {
+    "version_tested": "0.40.26",
+    "base_url": "http://localhost:11434/v1",
+    "winget_id": "Ollama.Ollama",
+    "default_context": "4096",
+    "source": "https://github.com/ollama/ollama/tree/main/docs"
+  },
+  "models": {
+    "small": {
+      "tag": "qwen3.5:0.8b",
+      "params": "0,8 млрд",
+      "size": "1,0 ГБ",
+      "ram": "от 4 ГБ свободной RAM",
+      "license": "Apache 2.0"
+    },
+    "main": {
+      "tag": "qwen3.5:2b",
+      "params": "2 млрд",
+      "size": "2,7 ГБ",
+      "ram": "ПК с 8 ГБ RAM и больше",
+      "license": "Apache 2.0"
+    },
+    "main_q4": {
+      "tag": "qwen3.5:2b-q4_K_M",
+      "params": "2 млрд",
+      "size": "1,9 ГБ",
+      "ram": "ПК с 8 ГБ RAM, если основной не хватает памяти",
+      "license": "Apache 2.0"
+    },
+    "strong": {
+      "tag": "qwen3.5:4b",
+      "params": "4 млрд",
+      "size": "3,4 ГБ",
+      "ram": "ПК с 16 ГБ RAM и больше",
+      "license": "Apache 2.0"
+    },
+    "source": "https://ollama.com/library/qwen3.5/tags"
+  },
+  "tokenizer": {
+    "repo": "Qwen/Qwen3.5-2B",
+    "source": "https://huggingface.co/Qwen/Qwen3.5-2B"
+  },
+  "free_api": {
+    "groq": {
+      "name": "Groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model": "openai/gpt-oss-20b",
+      "keys_url": "https://console.groq.com/keys",
+      "limits_url": "https://console.groq.com/docs/rate-limits",
+      "limits": "около 10 запросов в минуту и 100 в день",
+      "confidence": "лимиты по сторонним источникам, проверить в консоли",
+      "env": "GROQ_API_KEY"
+    },
+    "gemini": {
+      "name": "Google Gemini API",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "keys_url": "https://aistudio.google.com/apikey",
+      "limits_url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "limits": "зависят от модели, смотреть в AI Studio",
+      "confidence": "данные бесплатного тарифа используются для улучшения продуктов Google",
+      "env": "GEMINI_API_KEY"
+    }
+  },
+  "free_gpu": {
+    "colab": {
+      "url": "https://colab.research.google.com",
+      "limits": "точные лимиты не публикуются и меняются",
+      "source": "https://research.google.com/colaboratory/faq.html"
+    },
+    "kaggle": {
+      "url": "https://www.kaggle.com/code",
+      "limits": "около 30 часов GPU в неделю, нужен подтверждённый телефон",
+      "confidence": "по сторонним источникам, точное число видно в аккаунте",
+      "source": "https://www.kaggle.com/docs/notebooks"
+    }
+  },
+  "windows": {
+    "uv": "winget install --id astral-sh.uv -e",
+    "git": "winget install --id Git.Git -e",
+    "vscode": "winget install --id Microsoft.VisualStudioCode -e",
+    "docker": "winget install --id Docker.DockerDesktop -e",
+    "ollama": "winget install --id Ollama.Ollama -e",
+    "docker_license": "бесплатно для личного использования и компаний, где меньше 250 сотрудников и выручка меньше $10 млн"
+  }
+}

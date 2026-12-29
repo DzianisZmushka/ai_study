@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Тренажёр AI-специалиста</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b57'/%3E%3Cpath d='M9 10h14M9 16h9M9 22h5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{const t=localStorage.getItem('ai-trainer-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <a class="brand" href="#/">Тренажёр</a>
+  <nav aria-label="Разделы">
+    <a href="#/" data-nav="map">Карта</a>
+    <a href="#/review" data-nav="review">Повторение <b id="due" hidden></b></a>
+    <a href="#/cheats" data-nav="cheats">Шпаргалки</a>
+    <a href="#/portfolio" data-nav="portfolio">Портфолио</a>
+    <a href="#/interview" data-nav="interview">Интервью</a>
+    <a href="#/settings" data-nav="settings">Настройки</a>
+  </nav>
+  <button id="theme" type="button">Тема</button>
+</header>
+<main id="main" tabindex="-1"><p class="muted">Загрузка…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Сайту нужен JavaScript.</noscript>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
