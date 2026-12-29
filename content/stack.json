@@ -10,7 +10,7 @@
   },
   "models": {
     "small": {
-      "tag": "qwen3.5:0.8b",
+      "tag": "qwen3.5:0.8b-q8_0",
       "params": "0,8 млрд",
       "size": "1,0 ГБ",
       "ram": "от 4 ГБ свободной RAM",
@@ -33,7 +33,7 @@
     "strong": {
       "tag": "qwen3.5:4b",
       "params": "4 млрд",
-      "size": "3,4 ГБ",
+      "size": "3,3 ГБ",
       "ram": "ПК с 16 ГБ RAM и больше",
       "license": "Apache 2.0"
     },
@@ -52,7 +52,10 @@
       "limits_url": "https://console.groq.com/docs/rate-limits",
       "limits": "около 10 запросов в минуту и 100 в день",
       "confidence": "лимиты по сторонним источникам, проверить в консоли",
-      "env": "GROQ_API_KEY"
+      "env": "GROQ_API_KEY",
+      "price_in": "0,075",
+      "price_out": "0,30",
+      "price_confidence": "$ за 1 млн токенов на платном тарифе, по сторонним источникам на октябрь 2026; у бесплатного тарифа цены нет"
     },
     "gemini": {
       "name": "Google Gemini API",

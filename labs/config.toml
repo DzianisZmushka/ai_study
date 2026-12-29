@@ -2,7 +2,7 @@
 active = "local"
 
 [profiles.local]
-base_url = "http://localhost:11434/v1"
+base_url = "http://127.0.0.1:11434/v1"  # the same as localhost, but Windows connects faster
 model = "main"                 # role from content/stack.json: small, main, main_q4, strong
 extra = { reasoning_effort = "none" }  # no hidden reasoning: fast answers on CPU
 

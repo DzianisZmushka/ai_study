@@ -3,6 +3,7 @@ import json
 import os
 import tomllib
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 from openai import OpenAI
@@ -33,10 +34,16 @@ def load_profile(name: str = "") -> Profile:
     return profile
 
 
+@lru_cache
+def _client(base_url: str, key: str) -> OpenAI:
+    # One client for all calls: it keeps the connection open.
+    return OpenAI(base_url=base_url, api_key=key, timeout=300)
+
+
 def make_client(profile: Profile) -> OpenAI:
     # Ollama ignores the key, but the client refuses to start without one.
     key = os.environ[profile.api_key_env] if profile.api_key_env else "ollama"
-    return OpenAI(base_url=profile.base_url, api_key=key, timeout=300)
+    return _client(profile.base_url, key)
 
 
 def call(messages: str | list[dict], model: str = "", **params):

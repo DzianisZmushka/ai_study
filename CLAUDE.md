@@ -34,4 +34,6 @@ node tools/e2e.cjs                                   # весь сайт в бр
 
 ## Модель в облачной сессии
 
-Реестр Ollama может быть закрыт сетью. Обход, проверенный 2026-12-29: архив Ollama взять из GitHub Releases, GGUF — с `huggingface.co/unsloth/Qwen3.5-*-GGUF`, затем `ollama create qwen3.5:2b` из Modelfile со строкой `FROM <файл>`.
+В облачном окружении `ai_study` каталог Ollama открыт: программу взять архивом из GitHub Releases, модели — обычным `ollama pull`. Замеры времени делать по одному, без параллельных задач. Колонке `PROCESSOR` в `ollama ps` не верить, устройство видно в журнале сервера.
+
+Если каталог закрыт, есть обход: GGUF с `huggingface.co/unsloth/Qwen3.5-*-GGUF`, затем `ollama create` из Modelfile со строкой `FROM <файл>`. Ответы и точность у таких файлов немного отличаются от официальных, в уроки их не брать.
