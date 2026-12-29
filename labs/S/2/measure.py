@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -15,7 +16,8 @@ spec.loader.exec_module(task)
 model = resolve_model(sys.argv[1] if len(sys.argv) > 1 else "main")
 ticket = "Клиент просит перенести доставку паллет на вторник, пропуск заказан, водитель звонит за час. "
 body = {"model": model, "stream": False, "think": False, "options": {"num_predict": 150},
-        "prompt": ticket * 20 + "Напиши подробный ответ клиенту."}
+        # A unique start: otherwise Ollama reuses the already read text and reports absurd speed.
+        "prompt": f"Запрос {time.time_ns()}. " + ticket * 20 + "Напиши подробный ответ клиенту."}
 request = urllib.request.Request("http://localhost:11434/api/generate", json.dumps(body).encode())
 stats = json.load(urllib.request.urlopen(request, timeout=600))
 print(model, task.summary(stats))

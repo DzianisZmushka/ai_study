@@ -19,4 +19,6 @@ PROMPTS = {
 model = sys.argv[1] if len(sys.argv) > 1 else ""
 for name, rule in PROMPTS.items():
     answers = [ask(f"Кто директор ООО «{c}»? {rule}", model, temperature=0, max_tokens=80) for c in COMPANIES]
-    print(f"{name}: выдумок {task.invention_rate(answers):.0%}. Пример: {answers[0][:90]}")
+    print(f"\n{name}: выдумок {task.invention_rate(answers):.0%}")
+    for company, answer in zip(COMPANIES, answers):
+        print("  отказ  " if task.is_refusal(answer) else "  выдумка", company, "→", answer.replace("\n", " "))

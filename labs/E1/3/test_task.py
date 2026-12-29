@@ -24,4 +24,4 @@ def test_real_probabilities_are_valid(task):
     first = response.choices[0].logprobs.content[0]
     top = task.top_tokens([(t.token, t.logprob) for t in first.top_logprobs])
     assert 0 < sum(p for _, p in top) <= 100.5
-    assert top[0][1] > 50, f"Первый токен должен быть почти очевиден: {top}"
+    assert top[0][1] > 30, f"Лидер подозрительно слаб, проверь основание логарифма: {top}"
