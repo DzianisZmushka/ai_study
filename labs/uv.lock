@@ -44,7 +44,9 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "faiss-cpu" },
+    { name = "fastapi" },
     { name = "fpdf2" },
+    { name = "httpx2" },
     { name = "mcp" },
     { name = "numpy" },
     { name = "openai" },
@@ -54,6 +56,7 @@ dependencies = [
     { name = "pytest" },
     { name = "snowballstemmer" },
     { name = "tokenizers" },
+    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -71,7 +74,9 @@ research = [
 [package.metadata]
 requires-dist = [
     { name = "faiss-cpu", specifier = ">=1.10" },
+    { name = "fastapi", specifier = ">=0.115" },
     { name = "fpdf2", specifier = ">=2.8" },
+    { name = "httpx2", specifier = ">=2" },
     { name = "mcp", specifier = ">=2.4,<3" },
     { name = "numpy", specifier = ">=2.6.0" },
     { name = "openai", specifier = ">=2" },
@@ -81,6 +86,7 @@ requires-dist = [
     { name = "pytest", specifier = ">=8" },
     { name = "snowballstemmer", specifier = ">=3" },
     { name = "tokenizers", specifier = ">=0.21,<1" },
+    { name = "uvicorn", specifier = ">=0.30" },
 ]
 
 [package.metadata.requires-dev]
@@ -462,6 +468,24 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/99/9a/a458c1d965c4507ea1ee755cd3aaf5afd06ce6ebaf820d00213b4a63fef0/faiss_cpu-1.16.1-cp313-cp313-win_arm64.whl", hash = "sha256:32ba7c3f709e1f6408a8102df4ef4bd4149b0f2f6d4fa6216ba713565239d37b", size = 9958077, upload-time = "2026-12-04T23:14:02.789Z" },
     { url = "https://files.pythonhosted.org/packages/e8/5a/11470d19d251ba2d2a0baf43f2dfef89554b1518c80f4a2ffb8c60e59179/faiss_cpu-1.16.1-cp314-cp314-win_amd64.whl", hash = "sha256:b3af9ec36712efd25a092ba210b48de055bf4963f702c0ca351d7f748059c087", size = 17354545, upload-time = "2026-12-04T23:14:04.746Z" },
     { url = "https://files.pythonhosted.org/packages/3b/79/c345431094702eef107be25037809b1c57b66e610ec58a92373ef072055f/faiss_cpu-1.16.1-cp314-cp314-win_arm64.whl", hash = "sha256:d3695f08d7583fb16f4bfeabae4e7904ab8f20114fbe0af02791497d79cf4b87", size = 10288769, upload-time = "2026-12-04T23:14:07.399Z" },
+]
+
+[[package]]
+name = "fastapi"
+version = "0.170.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "annotated-doc" },
+    { name = "anyio" },
+    { name = "opentelemetry-api" },
+    { name = "pydantic" },
+    { name = "starlette" },
+    { name = "typing-extensions" },
+    { name = "typing-inspection" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8c/26/7bcf60315d9705340d4313565f3ca730a41fa5aef322602f92137eeb46e3/fastapi-0.170.6.tar.gz", hash = "sha256:4e13cb03347e26fa480586cc5c88c7f5af56ac2bf0191246c589750b8d01309a", size = 585293, upload-time = "2026-12-30T12:48:08.084Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/08/b7/c393be663dee74b96fe7b3b4f94a0a033ff699477e8cdc12588747459e09/fastapi-0.170.6-py3-none-any.whl", hash = "sha256:ed75e50994ae9d19e11f4fddca64efd312dd84affd20a36f3ee7a2d764ff6089", size = 171085, upload-time = "2026-12-30T12:48:06.479Z" },
 ]
 
 [[package]]

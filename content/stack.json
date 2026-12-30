@@ -442,6 +442,26 @@
     "bitsandbytes": "0.51.0",
     "license": "Apache 2.0",
     "source": "https://pypi.org/project/trl/ (версии поставлены из PyPI 2026-12-30); https://huggingface.co/Qwen/Qwen3-0.6B, https://huggingface.co/Qwen/Qwen3-1.7B; Qwen3-8B на бесплатной T4, около 12,8 ГБ: https://github.com/huggingface/trl/blob/main/examples/sft_qlora/sft_qlora.ipynb",
-    "confidence": "версии и лицензии — высокая; память Qwen3-8B на T4 — по пометке авторов TRL, сами не проверяли"
+    "confidence": "версии и лицензии — высокая; память Qwen3-8B на T4 — по пометке авторов TRL, сами не проверяли",
+    "cpu_model_tag": "qwen3:0.6b-q8_0",
+    "cpu_model_tag_source": "https://ollama.com/library/qwen3/tags, манифест проверен в registry.ollama.ai 2026-12-30, файл 832 МБ, уверенность высокая"
+  },
+  "posttrain": {
+    "checked": "2026-12-30",
+    "trl": {
+      "version": "1.21.0",
+      "grpo_group": "8",
+      "grpo_beta": "0",
+      "grpo_epsilon": "0,2",
+      "source": "https://pypi.org/project/trl/1.21.0/ (выпущен 2026-12-29), значения по умолчанию из файлов trl/trainer/dpo_config.py и grpo_config.py этого пакета",
+      "confidence": "высокая: пакет скачан и прочитан"
+    },
+    "frameworks": {
+      "anthropic": "версии 3.4",
+      "openai": "Preparedness Framework",
+      "deepmind": "Frontier Safety Framework",
+      "source": "https://www.anthropic.com/rsp-updates, https://openai.com/index/openai-frontier-governance-framework, https://deepmind.google/blog/strengthening-our-frontier-safety-framework/",
+      "confidence": "Anthropic — высокая: страница rsp-updates открыта, 3.4 действует с 8 июля 2026, новее нет. OpenAI и DeepMind — средняя, по выдаче поиска: Preparedness Framework v2 от 15.04.2025 (в августе 2026 OpenAI объявила о переписывании, новая версия не найдена), Frontier Safety Framework v3.1 от 17.04.2026. OpenAI Frontier Governance Framework (май 2026) — дополнение о законах, а не замена"
+    }
   }
 }
