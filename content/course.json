@@ -503,7 +503,8 @@
        "deps": [
         "P1.7"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 4
       },
       {
        "id": "P1.9",
@@ -513,7 +514,8 @@
        "deps": [
         "P1.8"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 3
       }
      ]
     },
@@ -2776,7 +2778,8 @@
        "deps": [
         "R4.7"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R5.2",
@@ -2796,7 +2799,8 @@
        "deps": [
         "R4.7"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R5.4",
@@ -2807,7 +2811,8 @@
         "R2.6",
         "R4.7"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R5.5",
@@ -2817,7 +2822,8 @@
        "deps": [
         "R4.7"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R5.6",
@@ -2827,7 +2833,8 @@
        "deps": [
         "R5.3"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R5.7",
@@ -2837,7 +2844,8 @@
        "deps": [
         "R5.2"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       }
      ]
     },
@@ -3236,7 +3244,8 @@
        "deps": [
         "R4.6"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 2
       },
       {
        "id": "R10.2",
@@ -3246,7 +3255,8 @@
        "deps": [
         "R10.1"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 3
       },
       {
        "id": "R10.3",
@@ -3257,7 +3267,8 @@
         "R6.4",
         "R10.1"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 3
       },
       {
        "id": "R10.4",
@@ -3268,7 +3279,8 @@
         "E5.5",
         "R10.1"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R10.5",
@@ -3290,7 +3302,8 @@
        "deps": [
         "R10.5"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 2
       }
      ]
     }
