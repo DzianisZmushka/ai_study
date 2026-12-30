@@ -1,0 +1,7 @@
+type,requests,minutes_of_work,answer_by_ready_rule
+"finishing: doors, windows, scratches",88,14,yes
+"engineering: heating, water, electricity",46,22,no
+common areas and yard,22,18,no
+"not a warranty case, question",30,14,yes
+"dangerous: gas, sparks, flood",8,30,no
+legal claim,6,50,no

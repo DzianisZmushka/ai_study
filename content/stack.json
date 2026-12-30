@@ -429,5 +429,19 @@
     "ai_rule_updated": "10 июля 2025",
     "checked": "2026-12-30",
     "confidence": "высокая: страница Anthropic прочитана; правило одной компании, не отрасли"
+  },
+  "finetune": {
+    "checked": "2026-12-30",
+    "cpu_model": "Qwen/Qwen3-0.6B",
+    "cpu_size": "1,5 ГБ",
+    "gpu_model": "Qwen/Qwen3-1.7B",
+    "gpu_model_big": "Qwen/Qwen3-8B",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "trl": "1.21.0",
+    "bitsandbytes": "0.51.0",
+    "license": "Apache 2.0",
+    "source": "https://pypi.org/project/trl/ (версии поставлены из PyPI 2026-12-30); https://huggingface.co/Qwen/Qwen3-0.6B, https://huggingface.co/Qwen/Qwen3-1.7B; Qwen3-8B на бесплатной T4, около 12,8 ГБ: https://github.com/huggingface/trl/blob/main/examples/sft_qlora/sft_qlora.ipynb",
+    "confidence": "версии и лицензии — высокая; память Qwen3-8B на T4 — по пометке авторов TRL, сами не проверяли"
   }
 }
