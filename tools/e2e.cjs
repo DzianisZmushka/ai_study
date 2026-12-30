@@ -76,7 +76,7 @@ const ready = course.tracks.flatMap((t) => t.modules).flatMap((m) => m.lessons).
     assert.deepStrictEqual(cards.map((c) => c.box).sort(), [0, 1]);
     await page.goto(base + "#/cheats"); await page.getByRole("searchbox").fill("base_url");
     assert.strictEqual(await page.locator(".cheat").count() > 0 && await page.locator(".cheat").count() < ready.length, true);
-    for (const h of ["#/portfolio", "#/interview", "#/lesson/E5.1", "#/lesson/нет"]) { await page.goto(base + h); await page.waitForSelector("main h1"); }
+    for (const h of ["#/portfolio", "#/interview", "#/lesson/I.5", "#/lesson/нет"]) { await page.goto(base + h); await page.waitForSelector("main h1"); }
     console.log("прогресс, повторения, шпаргалки: ок");
 
     // Export and import into a clean browser.

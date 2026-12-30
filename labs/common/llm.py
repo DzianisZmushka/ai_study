@@ -61,3 +61,10 @@ def call(messages: str | list[dict], model: str = "", **params):
 def ask(messages: str | list[dict], model: str = "", **params) -> str:
     """Send messages and return only the text of the answer."""
     return call(messages, model, **params).choices[0].message.content or ""
+
+
+def embed(texts: list[str], model: str = "embed") -> list[list[float]]:
+    """Turn texts into vectors, one request for all of them. Always the local server."""
+    client = make_client(load_profile("local"))
+    response = client.embeddings.create(model=resolve_model(model), input=texts, encoding_format="float")
+    return [item.embedding for item in sorted(response.data, key=lambda item: item.index)]

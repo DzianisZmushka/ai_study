@@ -37,6 +37,27 @@
       "ram": "ПК с 16 ГБ RAM и больше",
       "license": "Apache 2.0"
     },
+    "embed": {
+      "tag": "qwen3-embedding:0.6b",
+      "params": "0,6 млрд",
+      "size": "639 МБ",
+      "ram": "от 2 ГБ свободной RAM",
+      "license": "Apache 2.0"
+    },
+    "embed_small": {
+      "tag": "embeddinggemma",
+      "params": "0,3 млрд",
+      "size": "621 МБ",
+      "ram": "от 2 ГБ свободной RAM",
+      "license": "Gemma Terms of Use"
+    },
+    "rerank": {
+      "tag": "BAAI/bge-reranker-v2-m3-int8",
+      "params": "0,6 млрд",
+      "size": "0,6 ГБ",
+      "ram": "от 2 ГБ свободной RAM",
+      "license": "Apache 2.0"
+    },
     "source": "https://ollama.com/library/qwen3.5/tags"
   },
   "tokenizer": {
@@ -96,5 +117,233 @@
     "small_size": "486 МБ",
     "turbo_size": "1,6 ГБ",
     "source": "https://pypi.org/project/faster-whisper/"
+  },
+  "mcp": {
+    "revision": "2026-07-28",
+    "previous": "2025-11-25",
+    "sdk": "mcp 2.4",
+    "spec_url": "https://modelcontextprotocol.io/specification/2026-07-28",
+    "source": "github.com/modelcontextprotocol/modelcontextprotocol, docs/specification/2026-07-28 (changelog, index, server/tools), py.sdk.modelcontextprotocol.io; прочитано 2026-12-30, уверенность высокая"
+  },
+  "frameworks": {
+    "langgraph": "1.3.6",
+    "pydantic_ai": "2.85.0",
+    "openai_agents": "0.30.0",
+    "claude_agent_sdk": "0.2.205",
+    "agent_framework": "1.29.0",
+    "langgraph_size": "38 пакетов, 58 МБ",
+    "pydantic_ai_size": "92 пакета, 171 МБ",
+    "source": "pypi.org, проверено 2026-12-30; размер — чистая установка в Linux, уверенность высокая"
+  },
+  "onprem": {
+    "checked": "2026-12-30",
+    "gpu": {
+      "name": "NVIDIA RTX PRO 6000 Blackwell",
+      "memory": "96 ГБ",
+      "bandwidth": "1792 ГБ/с",
+      "power": "600 Вт",
+      "price": "2 597 800 ₽ с НДС",
+      "source": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+      "price_source": "https://serverflow.ru/catalog/komplektuyushchie/videokarty/nvidia-rtx-pro-6000-blackwell-workstation-edition/",
+      "confidence": "характеристики со страницы NVIDIA; цена одного магазина на дату проверки, у других продавцов отличается; за рубежом источники называют от 8,5 до 16 тысяч долларов"
+    },
+    "bench": {
+      "title": "Jarvislabs, 18 мая 2026",
+      "source": "https://jarvislabs.ai/blog/nvfp4-rtxpro-6000",
+      "confidence": "чужой замер одного автора, один прогон: Qwen3-32B-FP8, vLLM, RTX PRO 6000 Server Edition (около 1,6 ТБ/с), запросы ShareGPT"
+    },
+    "api_open": {
+      "model": "qwen/qwen3-32b",
+      "price_in": "$0,08",
+      "price_out": "$0,28",
+      "source": "https://openrouter.ai/api/v1/models",
+      "confidence": "цена за 1 млн токенов по умолчанию из официального списка OpenRouter; провайдеры дают от 0,064 до 0,14 за вход"
+    },
+    "api_closed": {
+      "model": "anthropic/claude-sonnet-5.6",
+      "price_in": "$2",
+      "price_out": "$10",
+      "source": "https://openrouter.ai/api/v1/models",
+      "confidence": "цена за 1 млн токенов из официального списка OpenRouter"
+    },
+    "usd": {
+      "rate": "82,08 ₽",
+      "source": "https://www.cbr.ru/scripts/XML_daily.asp",
+      "confidence": "официальный курс ЦБ на 30.12.2026"
+    }
+  },
+  "licenses": {
+    "checked": "2026-12-30",
+    "how_checked": "прочитан файл LICENSE в репозитории модели на Hugging Face; для Llama 3.3 и Gemma — страница лицензии издателя",
+    "qwen_open": {
+      "model": "Qwen3.8-27B, Qwen3-14B, Qwen3-32B",
+      "license": "Apache 2.0",
+      "rule": "можно всё, сохранить текст лицензии",
+      "source": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/LICENSE"
+    },
+    "qwen_max": {
+      "model": "Qwen3.8-2.4T-A95B",
+      "license": "Qwen3.8-Max License",
+      "rule": "внутри компании можно; для бизнеса «модель как сервис» или рабочего AI-ассистента при выручке группы больше $50 млн за 12 месяцев нужна отдельная лицензия",
+      "source": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/LICENSE"
+    },
+    "gptoss": {
+      "model": "gpt-oss-20b, gpt-oss-120b",
+      "license": "Apache 2.0",
+      "rule": "можно всё, сохранить текст лицензии",
+      "source": "https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE"
+    },
+    "gemma4": {
+      "model": "Gemma 4",
+      "license": "Apache 2.0",
+      "rule": "можно всё, сохранить текст лицензии",
+      "source": "https://ai.google.dev/gemma/docs/gemma_4_license"
+    },
+    "gemma3": {
+      "model": "Gemma 3, embeddinggemma",
+      "license": "Gemma Terms of Use",
+      "rule": "коммерчески можно; запреты на применение нужно передать всем, кому отдаёшь модель или её версию",
+      "source": "https://ai.google.dev/gemma/terms"
+    },
+    "deepseek": {
+      "model": "DeepSeek-V4.1-Flash",
+      "license": "MIT",
+      "rule": "можно всё, сохранить текст лицензии",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/LICENSE"
+    },
+    "llama33": {
+      "model": "Llama 3.3 70B",
+      "license": "Llama 3.3 Community License",
+      "rule": "коммерчески можно; надпись «Built with Llama» при передаче продукта; больше 700 млн пользователей в месяц на дату выхода модели — просить лицензию у Meta",
+      "source": "https://www.llama.com/llama3_3/license/"
+    },
+    "mistral_large": {
+      "model": "Mistral-Large-4",
+      "license": "Mistral Ecosystem Open-Weight License",
+      "rule": "внутри компании можно; если компания или её группа продаёт доступ к моделям как сервис, для любой коммерческой работы нужна отдельная лицензия",
+      "source": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE"
+    },
+    "yandex_lite": {
+      "model": "YandexGPT-5-Lite-8B",
+      "license": "собственное соглашение",
+      "rule": "коммерчески можно, но с 10 млн выходных токенов в месяц нужно договариваться с Яндексом",
+      "threshold": "10 млн",
+      "source": "https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct/blob/main/LICENSE"
+    },
+    "giga_small": {
+      "model": "GigaChat4-37B-A4B",
+      "license": "Noncommercial License 1.0",
+      "rule": "коммерческое применение запрещено, в том числе получение ответов для коммерческих целей",
+      "source": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/blob/main/LICENSE.txt"
+    },
+    "giga_big": {
+      "model": "GigaChat4-708B-A41B",
+      "license": "MIT",
+      "rule": "можно всё, сохранить текст лицензии",
+      "source": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+      "confidence": "по метке лицензии в карточке модели"
+    }
+  },
+  "law": {
+    "checked": "2026-12-30",
+    "eu_ai": {
+      "act": "Регламент (ЕС) 2024/1689",
+      "omnibus": "Регламент (ЕС) 2026/1744 (Digital Omnibus on AI)",
+      "omnibus_published": "24 июля 2026",
+      "omnibus_force": "27 июля 2026",
+      "bans_from": "2 февраля 2025",
+      "bans_new_from": "2 декабря 2026",
+      "transparency_from": "2 августа 2026",
+      "marking_old_until": "2 декабря 2026",
+      "annex3_from": "2 декабря 2027",
+      "annex1_from": "2 августа 2028",
+      "logs_months": "6 месяцев",
+      "fine_ban": "35 млн € или 7% мирового оборота",
+      "fine_main": "15 млн € или 3% мирового оборота",
+      "source": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+      "confidence": "текст статей 4, 5, 6, 12, 14, 26, 50, 86, 99, 111, 113 и Annex III прочитан на сайте Еврокомиссии (AI Act Service Desk), он показывает консолидированную версию EUR-Lex на 27.07.2026; публикация OJ L, 2026/1744, 24.7.2026 подтверждена страницей EFTA https://www.efta.int/eea-lex/32026R1744; сам EUR-Lex из среды автора не открылся"
+    },
+    "gdpr": {
+      "breach": "72 часа",
+      "fine": "20 млн € или 4% мирового оборота",
+      "source": "https://gdpr-info.eu/art-83-gdpr/",
+      "confidence": "статьи 22, 28, 33, 35, 44, 83 прочитаны на gdpr-info.eu, это неофициальная копия текста регламента"
+    },
+    "ru_pd": {
+      "act": "152-ФЗ",
+      "edition": "редакция от 26.07.2026",
+      "local_from": "1 июля 2025",
+      "breach_first": "24 часа",
+      "breach_second": "72 часа",
+      "objection_days": "30 дней",
+      "fine_local": "от 1 до 6 млн ₽, повторно от 6 до 18 млн ₽",
+      "fine_leak": "от 3 до 15 млн ₽ по числу людей, повторно от 1 до 3% выручки",
+      "fine_leak_special": "от 10 до 15 млн ₽",
+      "source": "https://www.consultant.ru/document/cons_doc_LAW_61801/",
+      "source_fines": "https://www.consultant.ru/document/cons_doc_LAW_34661/1f421640c6775ff67079ebde06a7d2f6d17b96db/",
+      "confidence": "статьи 10, 12, 16, 18, 21 закона 152-ФЗ и статья 13.11 КоАП (редакция от 30.11.2026) прочитаны на КонсультантПлюс; обе редакции помечены «с изменениями, не вступившими в силу»; дата 1 июля 2025 — по сообщениям СМИ о законе 23-ФЗ"
+    },
+    "ru_ai": {
+      "act": "243-ФЗ от 26.07.2026",
+      "from": "1 сентября 2026",
+      "second_from": "1 марта 2027",
+      "size": "1 миллиард параметров",
+      "source": "https://legalacts.ru/doc/federalnyi-zakon-ot-26072026-n-243-fz-o-podderzhke-razvitija/",
+      "confidence": "текст закона прочитан на legalacts.ru; официальный портал publication.pravo.gov.ru из среды автора не открылся"
+    },
+    "ru_fstec": {
+      "act": "приказ ФСТЭК № 117",
+      "from": "1 марта 2026",
+      "source": "https://kontur.ru/aegis/blog/82649-chto_menyaet_prikaz_fstek_117_i_kak_podgotovit_biznes",
+      "confidence": "по обзорам, сам приказ не прочитан"
+    }
+  },
+  "coder": {
+    "checked": "2026-12-30",
+    "how_checked": "файл LICENSE в репозитории модели на Hugging Face скачан и прочитан; для Qwen3-Coder-30B и Qwen2.5-Coder-7B прочитан и config.json; для Devstral-Small-2 и Codestral — метка лицензии в карточке модели",
+    "confidence": "высокая для прочитанных LICENSE, средняя для меток",
+    "fim": {
+      "model": "Qwen2.5-Coder-7B",
+      "license": "Apache 2.0",
+      "rule": "можно всё, сохранить текст лицензии",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B/blob/main/LICENSE"
+    },
+    "fim_trap": {
+      "model": "Qwen2.5-Coder-3B",
+      "license": "Qwen Research License",
+      "rule": "только некоммерческие цели: исследования и проба",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-3B/blob/main/LICENSE"
+    },
+    "agent": {
+      "model": "Qwen3-Coder-30B-A3B",
+      "license": "Apache 2.0",
+      "rule": "можно всё, сохранить текст лицензии",
+      "source": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/blob/main/LICENSE"
+    },
+    "devstral_small": {
+      "model": "Devstral-Small-2-24B",
+      "license": "Apache 2.0",
+      "rule": "можно всё, сохранить текст лицензии",
+      "source": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"
+    },
+    "devstral": {
+      "model": "Devstral-2-123B",
+      "license": "Modified MIT",
+      "rule": "нельзя, если выручка компании по всему миру за прошлый месяц больше $20 млн",
+      "source": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512/blob/main/LICENSE"
+    },
+    "codestral": {
+      "model": "Codestral-22B-v0.1",
+      "license": "Mistral Non-Production License",
+      "rule": "только проба и исследования, в работе нельзя",
+      "source": "https://huggingface.co/mistralai/Codestral-22B-v0.1"
+    }
+  },
+  "claude_code": {
+    "plans": "Pro, Max, Ultra, Team, Enterprise или Console",
+    "rules_size": "200 строк",
+    "memory_loaded": "200 строк или 25 КБ",
+    "docs": "https://code.claude.com/docs",
+    "source": "code.claude.com/docs/en: setup.md (тарифы, бесплатный claude.ai не включает Claude Code), memory.md (CLAUDE.md, rules, auto memory), worktrees.md, desktop.md, permissions.md, hooks-guide.md; прочитано 2026-12-30, уверенность высокая"
   }
 }
