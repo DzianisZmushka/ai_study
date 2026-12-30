@@ -481,7 +481,8 @@
        "deps": [
         "P1.5"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 3
       },
       {
        "id": "P1.7",
