@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "how_to_update": "Проверь источники, поправь значения и дату checked. Уроки подставляют значения через {{путь.к.полю}}, labs читают models.*.tag.",
   "ollama": {
     "version_tested": "0.40.26",
@@ -87,5 +87,14 @@
     "docker": "winget install --id Docker.DockerDesktop -e",
     "ollama": "winget install --id Ollama.Ollama -e",
     "docker_license": "бесплатно для личного использования и компаний, где меньше 250 сотрудников и выручка меньше $10 млн"
+  },
+  "asr": {
+    "tool": "faster-whisper",
+    "version": "1.2.1",
+    "av_limit": "av<19",
+    "base_size": "147 МБ",
+    "small_size": "486 МБ",
+    "turbo_size": "1,6 ГБ",
+    "source": "https://pypi.org/project/faster-whisper/"
   }
 }

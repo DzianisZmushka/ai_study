@@ -2,7 +2,7 @@
 
 Курс AI Engineer → Architect → Research: уроки, упражнения с автопроверкой, интервальные повторения. Работает на бесплатных инструментах и локальных моделях.
 
-Программа — [CURRICULUM.md](CURRICULUM.md). Готовы модули S, E1, E2 и E3.
+Программа — [CURRICULUM.md](CURRICULUM.md). Готовы модули S, E1, E2, E3 и E4.
 
 ## Публикация на GitHub Pages
 

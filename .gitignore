@@ -2,3 +2,5 @@
 __pycache__/
 .pytest_cache/
 .env
+labs/E5/8/results/
+labs/P1/data/

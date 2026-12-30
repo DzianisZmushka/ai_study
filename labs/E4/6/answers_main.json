@@ -1,0 +1,362 @@
+[
+ {
+  "set": "tickets",
+  "text": "третий день нет интернета, на роутере красная лампочка",
+  "label": "связь",
+  "answer": "связь",
+  "probability": 0.88,
+  "said_answer": "связь",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "вечером скорость падает до 2 мбит, днём нормально",
+  "label": "связь",
+  "answer": "связь",
+  "probability": 0.85,
+  "said_answer": "связь",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "Кабель в подъезде оборвали рабочие, без сети весь этаж",
+  "label": "связь",
+  "answer": "связь",
+  "probability": 0.81,
+  "said_answer": "связь",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "у вас авария? ничего не грузится с 14:00",
+  "label": "связь",
+  "answer": "связь",
+  "probability": 0.91,
+  "said_answer": "связь",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "wifi отваливается каждые полчаса, менял канал не помогло",
+  "label": "связь",
+  "answer": "связь",
+  "probability": 0.84,
+  "said_answer": "связь",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "Списали дважды за март, верните лишнее",
+  "label": "оплата",
+  "answer": "оплата",
+  "probability": 0.76,
+  "said_answer": "оплата",
+  "said": 0.9
+ },
+ {
+  "set": "tickets",
+  "text": "оплатил вчера через банк а баланс минус 340",
+  "label": "оплата",
+  "answer": "оплата",
+  "probability": 0.81,
+  "said_answer": "оплата",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "Пришлите чек за февраль для бухгалтерии",
+  "label": "оплата",
+  "answer": "другое",
+  "probability": 0.3,
+  "said_answer": "другое",
+  "said": 0.9
+ },
+ {
+  "set": "tickets",
+  "text": "почему сумма в счёте 890, а не 690 как раньше?",
+  "label": "оплата",
+  "answer": "связь",
+  "probability": 0.13,
+  "said_answer": "оплата",
+  "said": 0.95
+ },
+ {
+  "set": "tickets",
+  "text": "карта не проходит в личном кабинете, пишет отказ",
+  "label": "оплата",
+  "answer": "связь",
+  "probability": 0.63,
+  "said_answer": "связь",
+  "said": 0.9
+ },
+ {
+  "set": "tickets",
+  "text": "хочу побыстрее интернет, что есть до 1000 рублей",
+  "label": "тариф",
+  "answer": "связь",
+  "probability": 0.71,
+  "said_answer": "связь",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "Перейти на тариф Дом 300 можно с первого числа?",
+  "label": "тариф",
+  "answer": "тариф",
+  "probability": 0.53,
+  "said_answer": "тариф",
+  "said": 0.95
+ },
+ {
+  "set": "tickets",
+  "text": "сосед платит 500 за те же 100 мбит, почему у меня дороже, переведите меня",
+  "label": "тариф",
+  "answer": "тариф",
+  "probability": 0.26,
+  "said_answer": "другое",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "нужен статический ip адрес, сколько это стоит",
+  "label": "тариф",
+  "answer": "тариф",
+  "probability": 0.61,
+  "said_answer": "тариф",
+  "said": 0.9
+ },
+ {
+  "set": "tickets",
+  "text": "подключите тв пакет к моему интернету",
+  "label": "тариф",
+  "answer": "связь",
+  "probability": 0.22,
+  "said_answer": "тариф",
+  "said": 0.9
+ },
+ {
+  "set": "tickets",
+  "text": "переезжаю, отключите с 1 июня",
+  "label": "расторжение",
+  "answer": "расторжение",
+  "probability": 0.39,
+  "said_answer": "расторжение",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "Прошу расторгнуть договор 55-0193, роутер верну",
+  "label": "расторжение",
+  "answer": "расторжение",
+  "probability": 0.6,
+  "said_answer": "расторжение",
+  "said": 0.85
+ },
+ {
+  "set": "tickets",
+  "text": "надоело!!! третий обрыв за неделю, ухожу к другим, как закрыть договор",
+  "label": "расторжение",
+  "answer": "расторжение",
+  "probability": 0.63,
+  "said_answer": "расторжение",
+  "said": 0.95
+ },
+ {
+  "set": "tickets",
+  "text": "мама умерла, договор на ней, что делать чтобы не начислялось",
+  "label": "расторжение",
+  "answer": "расторжение",
+  "probability": 0.16,
+  "said_answer": "другое",
+  "said": 0.95
+ },
+ {
+  "set": "tickets",
+  "text": "можно приостановить на лето? а то вообще откажусь",
+  "label": "расторжение",
+  "answer": "связка",
+  "probability": 0.06,
+  "said_answer": "другое",
+  "said": 0.9
+ },
+ {
+  "set": "tickets",
+  "text": "спасибо мастеру Сергею, всё сделал быстро",
+  "label": "другое",
+  "answer": "другое",
+  "probability": 0.58,
+  "said_answer": "другое",
+  "said": 0.9
+ },
+ {
+  "set": "tickets",
+  "text": "вы набираете монтажников? есть опыт 5 лет",
+  "label": "другое",
+  "answer": "другое",
+  "probability": 0.4,
+  "said_answer": "другое",
+  "said": 1.0
+ },
+ {
+  "set": "tickets",
+  "text": "ваш курьер поцарапал мне машину во дворе",
+  "label": "другое",
+  "answer": "другое",
+  "probability": 0.41,
+  "said_answer": "другое",
+  "said": 0.98
+ },
+ {
+  "set": "tickets",
+  "text": "Здравствуйте",
+  "label": "другое",
+  "answer": "связь",
+  "probability": 0.42,
+  "said_answer": "другое",
+  "said": 1.0
+ },
+ {
+  "set": "tickets_new",
+  "text": "интернет есть, но видео постоянно зависает",
+  "label": "связь",
+  "answer": "связь",
+  "probability": 0.84,
+  "said_answer": "связь",
+  "said": 0.98
+ },
+ {
+  "set": "tickets_new",
+  "text": "после грозы роутер не включается и сети нет",
+  "label": "связь",
+  "answer": "связь",
+  "probability": 0.94,
+  "said_answer": "связь",
+  "said": 0.98
+ },
+ {
+  "set": "tickets_new",
+  "text": "пинг в играх прыгает до 900",
+  "label": "связь",
+  "answer": "связь",
+  "probability": 0.8,
+  "said_answer": "связь",
+  "said": 0.85
+ },
+ {
+  "set": "tickets_new",
+  "text": "мне пришло два счёта за апрель, какой верный",
+  "label": "оплата",
+  "answer": "оплата",
+  "probability": 0.65,
+  "said_answer": "оплата",
+  "said": 0.9
+ },
+ {
+  "set": "tickets_new",
+  "text": "деньги ушли, а доступ не открыли, вот квитанция",
+  "label": "оплата",
+  "answer": "оплата",
+  "probability": 0.72,
+  "said_answer": "оплата",
+  "said": 0.9
+ },
+ {
+  "set": "tickets_new",
+  "text": "верните переплату 1200 рублей на карту",
+  "label": "оплата",
+  "answer": "оплата",
+  "probability": 0.67,
+  "said_answer": "оплата",
+  "said": 0.95
+ },
+ {
+  "set": "tickets_new",
+  "text": "а есть что-нибудь дешевле для бабушки, ей только почта",
+  "label": "тариф",
+  "answer": "другое",
+  "probability": 0.31,
+  "said_answer": "оплата",
+  "said": 1.0
+ },
+ {
+  "set": "tickets_new",
+  "text": "можно ли увеличить скорость на один месяц",
+  "label": "тариф",
+  "answer": "тариф",
+  "probability": 0.23,
+  "said_answer": "тариф",
+  "said": 0.9
+ },
+ {
+  "set": "tickets_new",
+  "text": "сколько стоит второй роутер в аренду",
+  "label": "тариф",
+  "answer": "другое",
+  "probability": 0.18,
+  "said_answer": "тариф",
+  "said": 0.9
+ },
+ {
+  "set": "tickets_new",
+  "text": "продали квартиру, договор больше не нужен",
+  "label": "расторжение",
+  "answer": "расторжение",
+  "probability": 0.24,
+  "said_answer": "другое",
+  "said": 0.9
+ },
+ {
+  "set": "tickets_new",
+  "text": "уезжаю на год, как всё закрыть",
+  "label": "расторжение",
+  "answer": "расторжение",
+  "probability": 0.23,
+  "said_answer": "другое",
+  "said": 1.0
+ },
+ {
+  "set": "tickets_new",
+  "text": "хочу отказаться от ваших услуг с понедельника",
+  "label": "расторжение",
+  "answer": "расторжение",
+  "probability": 0.57,
+  "said_answer": "расторжение",
+  "said": 0.98
+ },
+ {
+  "set": "tickets_new",
+  "text": "какой у вас адрес офиса и до скольки работаете",
+  "label": "другое",
+  "answer": "другое",
+  "probability": 0.73,
+  "said_answer": "другое",
+  "said": 0.9
+ },
+ {
+  "set": "tickets_new",
+  "text": "мастер забыл у меня дрель",
+  "label": "другое",
+  "answer": "другое",
+  "probability": 0.68,
+  "said_answer": "другое",
+  "said": 0.9
+ },
+ {
+  "set": "tickets_new",
+  "text": "хочу пожаловаться на грубость оператора",
+  "label": "другое",
+  "answer": "другое",
+  "probability": 0.54,
+  "said_answer": "другое",
+  "said": 0.9
+ },
+ {
+  "set": "tickets_new",
+  "text": "ок",
+  "label": "другое",
+  "answer": "связь",
+  "probability": 0.31,
+  "said_answer": "оплата",
+  "said": 0.98
+ }
+]

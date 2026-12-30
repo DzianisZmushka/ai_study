@@ -1,0 +1,2 @@
+- `note1–5.ogg` — синтезированная речь (Piper), поверх добавлен шум. Тексты придуманы для курса.
+- `real1–5.ogg` — записи людей из набора [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google), лицензия CC BY 4.0, перекодированы в Opus.
