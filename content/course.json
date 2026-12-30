@@ -566,7 +566,8 @@
        "deps": [
         "E5.3"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "E5.5",
@@ -614,7 +615,8 @@
         "E5.6",
         "E5.7"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 4
       },
       {
        "id": "E5.9",
