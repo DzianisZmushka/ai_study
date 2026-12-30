@@ -345,5 +345,89 @@
     "memory_loaded": "200 строк или 25 КБ",
     "docs": "https://code.claude.com/docs",
     "source": "code.claude.com/docs/en: setup.md (тарифы, бесплатный claude.ai не включает Claude Code), memory.md (CLAUDE.md, rules, auto memory), worktrees.md, desktop.md, permissions.md, hooks-guide.md; прочитано 2026-12-30, уверенность высокая"
+  },
+  "security": {
+    "owasp": {
+      "edition": "2026",
+      "published": "4 августа 2026",
+      "url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final",
+      "source": "репозиторий GenAI-Security-Project/GenAI-LLM-Top10, каталог 2026/final, прочитан 2026-12-30",
+      "confidence": "высокая, первоисточник"
+    }
+  },
+  "serving": {
+    "ollama_queue": "512",
+    "ollama_queue_source": "https://github.com/ollama/ollama/blob/main/docs/faq.mdx (OLLAMA_MAX_QUEUE), проверено 2026-12-30, уверенность высокая",
+    "vllm": {
+      "version": "0.36.0",
+      "gpu": "видеокарта NVIDIA с compute capability 7.5 и выше (T4, RTX 20xx и новее), Linux, Python 3.11–3.14",
+      "source": "https://pypi.org/project/vllm/, https://github.com/vllm-project/vllm/blob/v0.36.0/docs/getting_started/installation/gpu.cuda.inc.md",
+      "confidence": "высокая: документация версии; установка на видеокарте не запускалась"
+    }
+  },
+  "images": {
+    "ollama": "ollama/ollama:0.40.26",
+    "ollama_size": "3,5 ГБ",
+    "pgvector": "pgvector/pgvector:1.0.0-pg18",
+    "source": "registry-1.docker.io, размер amd64 в сжатом виде; том PostgreSQL 18: https://github.com/docker-library/docs/blob/master/postgres/content.md",
+    "confidence": "высокая, проверено 2026-12-30"
+  },
+  "github_ci": {
+    "runner": "4 ядра, 16 ГБ памяти, 14 ГБ диска",
+    "cache": "10 ГБ на репозиторий, неиспользованное удаляется через 7 дней",
+    "source": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners, https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching",
+    "confidence": "высокая, проверено 2026-12-30"
+  },
+  "otel_genai": {
+    "status": "Development",
+    "source": "https://github.com/open-telemetry/semantic-conventions-genai",
+    "confidence": "высокая, проверено 2026-12-30: стабильного выпуска нет, имена могут меняться"
+  },
+  "research": {
+    "base_pair": {
+      "base": "qwen2.5:0.5b-base",
+      "chat": "qwen2.5:0.5b",
+      "size": "0,8 ГБ",
+      "source": "реестр Ollama, манифесты registry.ollama.ai/v2/library/qwen2.5/manifests/0.5b-base и /0.5b: слой model по 398 МБ, у chat-версии ещё system и template; проверено 2026-12-30. У qwen3.5 base-версий в библиотеке Ollama нет: манифесты 0.8b-base и 2b-base не найдены",
+      "confidence": "высокая: прочитаны манифесты реестра"
+    },
+    "smollm": {
+      "name": "SmolLM2-135M",
+      "size": "271 МБ",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M",
+      "license": "Apache 2.0",
+      "source": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M/tree/main",
+      "checked": "2026-12-30",
+      "confidence": "высокая: размеры из API, файлы скачаны и работают"
+    },
+    "draft_tag": "qwen3.5:0.8b",
+    "draft_source": "локальный манифест Ollama qwen3.5:0.8b (слой image.draft, 302 867 776 байт, nextn_predict_layers=1), 2026-12-30, уверенность высокая"
+  },
+  "tools": {
+    "tesseract": {
+      "version": "5.5.6",
+      "installer": "https://github.com/tesseract-ocr/tesseract/releases/download/5.5.6/tesseract-ocr-w64-setup-5.5.6.20261219.exe",
+      "page": "https://github.com/stweil/tesseract/wiki",
+      "source": "https://github.com/stweil/tesseract/wiki",
+      "checked": "2026-12-30",
+      "confidence": "high: read on the page; the installer itself was not run"
+    }
+  },
+  "claude_chat": {
+    "free_window": "5 часов",
+    "free_count": "число сообщений Anthropic не публикует, оно зависит от спроса",
+    "voice": "голосовой режим есть и на бесплатном тарифе, русский в нём помечен как beta",
+    "limits_url": "https://support.claude.com/en/articles/8602283-about-free-claude-usage",
+    "usage_url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+    "voice_url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
+    "checked": "2026-12-30",
+    "confidence": "голос, русский beta и советы по экономии прочитаны на страницах справки (средний уровень: через WebFetch, пересказ). Окно 5 часов и зависимость от спроса для бесплатного тарифа — по выдержкам справки в поиске, сама страница 8602283 из среды автора ответила 404"
+  },
+  "interview": {
+    "ai_rule": "на живом интервью помощь AI запрещена, если не сказано иное",
+    "ai_rule_url": "https://www.anthropic.com/candidate-ai-guidance",
+    "ai_rule_updated": "10 июля 2025",
+    "checked": "2026-12-30",
+    "confidence": "высокая: страница Anthropic прочитана; правило одной компании, не отрасли"
   }
 }
