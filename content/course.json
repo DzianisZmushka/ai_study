@@ -493,7 +493,8 @@
         "E7.2",
         "P1.6"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 3
       },
       {
        "id": "P1.8",
