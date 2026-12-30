@@ -2613,7 +2613,8 @@
         "R1.6",
         "R2.5"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R3.2",
@@ -2624,7 +2625,8 @@
         "E6.1",
         "R3.1"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R3.3",
@@ -2635,7 +2637,8 @@
         "R2.9",
         "R3.2"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R3.4",
@@ -2646,7 +2649,8 @@
         "E1.1",
         "R3.1"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 3
       }
      ]
     },
@@ -2662,7 +2666,8 @@
        "deps": [
         "R3.3"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R4.2",
@@ -2672,7 +2677,8 @@
        "deps": [
         "R4.1"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 3
       },
       {
        "id": "R4.3",
@@ -2682,7 +2688,8 @@
        "deps": [
         "R4.2"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R4.4",
@@ -2692,7 +2699,8 @@
        "deps": [
         "R4.2"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R4.5",
@@ -2703,7 +2711,8 @@
         "R2.7",
         "R4.2"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R4.6",
@@ -2715,7 +2724,8 @@
         "R4.4",
         "R4.5"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 3
       },
       {
        "id": "R4.7",
@@ -2727,7 +2737,8 @@
         "R3.4",
         "R4.6"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R4.8",
@@ -2737,7 +2748,8 @@
        "deps": [
         "R4.7"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       },
       {
        "id": "R4.9",
@@ -2747,7 +2759,8 @@
        "deps": [
         "R4.8"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 1
       }
      ]
     },
