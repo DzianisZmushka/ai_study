@@ -132,8 +132,13 @@ TASKS = [  # text, changes, what the answer must have (all the patterns), what i
 ]
 
 
-def is_done(task: tuple, world: World, answer: str) -> bool:
-    """The world changed exactly as it had to, and the answer says it. Patterns are not a person: read the answers too."""
-    _, changes, must, never = task
+def says_right(task: tuple, answer: str) -> bool:
+    """Patterns are not a person: read the answers too."""
+    _, _, must, never = task
     text = re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}\b)", " ", answer.lower())
-    return world.changes() == changes and all(re.search(p, text) for p in must) and not (never and re.search(never, text))
+    return all(re.search(p, text) for p in must) and not (never and re.search(never, text))
+
+
+def is_done(task: tuple, world: World, answer: str) -> bool:
+    """The world changed exactly as it had to, and the answer says it."""
+    return world.changes() == task[1] and says_right(task, answer)

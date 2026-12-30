@@ -11,3 +11,4 @@ labs/P3/data/
 labs/*.db
 labs/P6/out/
 labs/**/*.pt
+labs/E8/12/stability_*.json
