@@ -1,0 +1,19 @@
+{
+ "metrics": {
+  "выручка": {"what": "оплаченные заказы в рублях", "table": "ord", "sql": "SUM(ord.amt) / 100.0", "where": ["ord.st = 1"]},
+  "заказы": {"what": "количество оплаченных заказов", "table": "ord", "sql": "COUNT(*)", "where": ["ord.st = 1"]},
+  "отмены": {"what": "количество отменённых заказов", "table": "ord", "sql": "COUNT(*)", "where": ["ord.st = 2"]},
+  "средний чек": {"what": "сумма оплаченного заказа в среднем, рубли", "table": "ord", "sql": "AVG(ord.amt) / 100.0", "where": ["ord.st = 1"]},
+  "выезды": {"what": "количество выездов мастера", "table": "vis", "sql": "COUNT(*)", "where": []},
+  "часы мастера": {"what": "сумма длительности выездов в часах", "table": "vis", "sql": "SUM(vis.dur) / 60.0", "where": []}
+ },
+ "dimensions": {
+  "город": {"sql": "cl.city", "tables": ["ord", "vis"], "values": ["Москва", "Казань", "Тула"]},
+  "месяц": {"sql": "substr({table}.dt, 1, 7)", "tables": ["ord", "vis"], "values": "2025-01 … 2025-12"},
+  "товар": {"sql": "ord.prod", "tables": ["ord"], "values": ["Nero 200", "Nero 400", "Verde Pro", "Бразилия Сантос", "Эфиопия Иргачеффе", "ZH-5804", "PR-34"]},
+  "категория": {"sql": "ord.cat", "tables": ["ord"], "values": ["machine", "beans", "parts"]},
+  "тариф": {"sql": "COALESCE(cl.plan, 'нет')", "tables": ["ord", "vis"], "values": ["base", "full", "нет"]},
+  "гарантийный": {"sql": "CASE vis.warr WHEN 1 THEN 'да' ELSE 'нет' END", "tables": ["vis"], "values": ["да", "нет"]}
+ },
+ "always": ["cl.is_test = 0"]
+}
