@@ -1,5 +1,5 @@
 """One compute budget, models of different sizes: which one gets the lowest loss? C = 6 · weights · tokens is the same for all.
-About 5 minutes for one budget and one seed.
+About a minute for the budget 2e11 and one seed; the time grows with the budget.
 
 Usage: uv run python R5/7/budget.py --budget 2e11 6e11 --seeds 2
 """

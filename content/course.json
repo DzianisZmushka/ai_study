@@ -3304,7 +3304,8 @@
         "R10.3",
         "R10.4"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 5
       },
       {
        "id": "R10.6",
