@@ -1617,7 +1617,7 @@
  },
  "P2.4": {
   "title": "Baseline: наивный RAG и первый замер",
-  "cheat": "```python\nPRIMARY KEY (version, user, question)\nwith db: db.execute(\"INSERT OR REPLACE ...\")   # commit after every answer\nnp.asarray(vector, dtype=np.float32).tobytes()   # to BLOB\nnp.frombuffer(blob, dtype=np.float32)            # and back\n```\n\n- Baseline: весь путь, без улучшений, числа сохранены.\n- Мерить отдельно: кусок в промпте · верно при куске · отказ · закрытое в промпте.\n- Сбой не сохранять. Документы изменились — новая версия.\n- Журнал закрыт так же, как самый закрытый документ.",
+  "cheat": "```python\nPRIMARY KEY (version, user, question)\nwith db: db.execute(\"INSERT OR REPLACE ...\")   # commit after every answer\nnp.asarray(vector, dtype=np.float32).tobytes()   # to BLOB\nnp.frombuffer(blob, dtype=np.float32)            # and back\n```\n\n- Baseline: весь путь, без улучшений, числа сохранены.\n- Мерить отдельно: кусок в промпте · верно при куске · отказ · закрытое в промпте.\n- Длинный ответ легко проходит проверку по словам. Верные тоже читать.\n- Сбой не сохранять. Документы изменились — новая версия.\n- Журнал закрыт так же, как самый закрытый документ.",
   "cards": [
    {
     "q": "Что входит в ключ сохранённого ответа ассистента?",
