@@ -1,0 +1,8 @@
+{
+ "olga": {"name": "Ольга, менеджер проката", "groups": ["all", "rental"]},
+ "timur": {"name": "Тимур, сервис", "groups": ["all", "service"]},
+ "nina": {"name": "Нина, бухгалтер", "groups": ["all", "finance"]},
+ "pavel": {"name": "Павел, кадры", "groups": ["all", "hr"]},
+ "dima": {"name": "Дима, новый сотрудник", "groups": ["all"]},
+ "viktor": {"name": "Виктор, директор", "groups": ["all", "rental", "service", "finance", "hr", "boss"]}
+}
