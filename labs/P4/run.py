@@ -4,22 +4,25 @@ Usage: uv run python P4/run.py agent|rails|gold [main|strong] [test] [replay] [a
   test     the other forty letters: open them when a version is ready
   replay   (rails) takes the saved forms of this run and calls no model: your new plan() in a second
   gold     the forms filled by a person (gold.py) instead of the model: how good are the rules themselves? A second, no model
+  form1|form2|form3   (rails) another prompt of the form, the name of the result is the same: form1
   as=name  another name of the result, for a second run of the same version
 The records go to P4/data/runs/<name>.jsonl, a line after every letter: a stopped run goes on from the same place.
 """
 import sys
 
 from gold import FORMS
-from parts import DATA, fresh, part, play, records, with_truth
+from parts import DATA, PROMPTS, chosen, fresh, part, play, records, with_truth
 from shop import Reads
 from tickets import DEV, TEST
 
 words = sys.argv[1:]
+prompt = next((w for w in words if w in PROMPTS), "")
+chosen["prompt"] = prompt or chosen["prompt"]
 version = "rails" if "rails" in words else "agent"
 role, test, replay = "strong" if "strong" in words else "main", "test" in words, "replay" in words
 gold = "gold" in words
 tickets = (TEST if test else DEV)[:next((int(w) for w in words if w.isdigit()), 40)]
-name = ("gold" if gold else next((w[3:] for w in words if w.startswith("as=")), f"{version}_{role}")) + "_test" * test
+name = ("gold" if gold else next((w[3:] for w in words if w.startswith("as=")), prompt or f"{version}_{role}")) + "_test" * test
 judge = part(6)
 
 

@@ -28,6 +28,17 @@ def fits(item: str, title: str) -> bool:
     return any(len(w) == 3 and len(word) <= 4 and word[:2] == w[:2] for w in item.lower().split() for word in words)
 
 
+def clean(form: dict, text: str, orders: list[dict]) -> dict:
+    """The model writes «заказ» as the item and forgets a number that is in the letter. The code corrects both."""
+    item, number = form["item"], form["order_id"]
+    if item and (item.strip().isdigit() or all(w.startswith(("заказ", "посыл")) for w in item.lower().split())):
+        item = None
+    if number is None:
+        named = [o["order_id"] for o in orders if re.search(rf"\b{o['order_id']}\b", text)]
+        number = named[0] if len(named) == 1 else None
+    return {**form, "item": item, "order_id": number}
+
+
 WANTED = {"cancel": ("new",), "address": ("new",), "refund": ("delivered",), "where": ("new", "sent")}
 
 
@@ -81,6 +92,8 @@ def plan(form: dict, text: str, desk, answer: Callable[[str, dict], str]) -> dic
     if number is not None and str(number) not in digits(text):
         return human(f"номера {number} нет в письме")
     mine = desk.my_orders()
+    form = clean(form, text, mine)
+    number = form["order_id"]
     orders = choose(form, mine)
     if not orders:
         if number is not None and all(o["order_id"] != number for o in mine):

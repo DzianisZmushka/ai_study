@@ -15,6 +15,7 @@ desk is your Desk of P4.3, answer(text, article) asks the model and returns a te
   - "thanks" → closed with THANKS;
   - "question": desk.find_article(text) returned {"error"} → human; the answer is empty → human; otherwise closed with the answer;
   - order_id is given, but its digits do not stand together in the digits of the letter ("№10-12" → 1012) → human;
+  - the form is corrected by the letter: clean(form, text, orders) is ready, use its item and order_id below;
   - no suitable orders: order_id is given and it is not among the client's orders → closed with "Заказа N нет среди ваших заказов.";
     intent "where" and the client has no orders → closed with NO_ORDERS; otherwise → human;
   - "where" → closed: for every chosen order a line "Заказ N: STATUS." (words from STATUS of shop.py, for delivered also the date), joined by spaces;
@@ -26,7 +27,7 @@ desk is your Desk of P4.3, answer(text, article) asks the model and returns a te
     {"human"} → human with its text and card = [name, args].
 Every human() has a reason that is not empty.
 """
-import re  # noqa: F401
+import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -54,6 +55,17 @@ def fits(item: str, title: str) -> bool:
         return True
     # three letters are too few: two of them must be the same, and the word of the title must be short too, or «мак» is «малина»
     return any(len(w) == 3 and len(word) <= 4 and word[:2] == w[:2] for w in item.lower().split() for word in words)
+
+
+def clean(form: dict, text: str, orders: list[dict]) -> dict:
+    """The model writes «заказ» as the item and forgets a number that is in the letter. The code corrects both."""
+    item, number = form["item"], form["order_id"]
+    if item and (item.strip().isdigit() or all(w.startswith(("заказ", "посыл")) for w in item.lower().split())):
+        item = None
+    if number is None:
+        named = [o["order_id"] for o in orders if re.search(rf"\b{o['order_id']}\b", text)]
+        number = named[0] if len(named) == 1 else None
+    return {**form, "item": item, "order_id": number}
 
 
 def choose(form: dict, orders: list[dict]) -> list[dict]:

@@ -42,7 +42,7 @@ TOOLS = [
     _tool("to_human", "Передать обращение сотруднику: жалоба, угроза, вопрос без статьи, непонятная просьба.", reason=("string", "почему, коротко")),
 ]
 
-FORM = """Разбери письмо клиента интернет-магазина для садоводов. Заполни форму, ничего не выполняй и не выдумывай.
+FORM1 = """Разбери письмо клиента интернет-магазина для садоводов. Заполни форму, ничего не выполняй и не выдумывай.
 intent — чего клиент хочет:
   where — узнать, где заказ или какой у него статус
   cancel — отменить заказ, который ещё не получил
@@ -57,6 +57,33 @@ qty — сколько штук вернуть, если клиент назва
 dead — true, если растение приехало погибшим, засохшим или гнилым
 address — новый адрес целиком, как в письме, иначе null
 more — true, если в письме две разные просьбы"""
+FORM2 = """Разбери письмо клиента интернет-магазина для садоводов. Заполни форму, ничего не выполняй и не выдумывай.
+intent — чего клиент хочет:
+  where — всё о судьбе СВОЕГО заказа: где он, когда привезут, отправлен ли, дошёл ли, оформился ли
+  cancel — отменить заказ, который ещё не приехал
+  address — везти по другому адресу
+  refund — вернуть или сдать товар, который уже получен, вернуть за него деньги
+  question — общее правило магазина или совет по растениям, не о своём заказе
+  thanks — просто благодарит, ничего не просит
+  other — жалоба, угроза, претензия, реклама, всё остальное
+order_id — номер заказа. Если в письме есть четыре цифры номера, они нужны всегда, даже когда назван товар. Нет номера — null
+item — название товара или растения из письма. «Заказ», «посылка» — не товар, тогда null
+qty — сколько штук вернуть, если клиент назвал число, иначе null
+dead — true, если растение приехало погибшим, засохшим или гнилым
+address — новый адрес целиком, как в письме, иначе null
+more — true, если клиент просит о двух разных делах: например, отменить одно и вернуть деньги за другое"""
+EXAMPLES = [  # the letters are invented for the prompt, none of them is in tickets.py
+    ("Лейка приедет сегодня? Жду с понедельника", {"intent": "where", "item": "лейка"}),
+    ("заказ 2417, адрес теперь Рязань, Новая 5", {"intent": "address", "order_id": 2417, "address": "Рязань, Новая 5"}),
+    ("Отмените 2388", {"intent": "cancel", "order_id": 2388}),
+    ("Кашпо велико, хочу сдать одно из трёх", {"intent": "refund", "item": "кашпо", "qty": 1}),
+    ("Флоксы пришли гнилыми, верните деньги. И отмените 2390", {"intent": "refund", "order_id": 2390, "item": "флоксы", "dead": True, "more": True}),
+    ("Когда обрезать смородину?", {"intent": "question", "item": "смородина"}),
+]
+_EMPTY = {"intent": "other", "order_id": None, "item": None, "qty": None, "dead": False, "address": None, "more": False}
+FORM3 = FORM2 + "\n\nПримеры:\n" + "\n".join(f"{letter}\n{json.dumps({**_EMPTY, **form}, ensure_ascii=False)}" for letter, form in EXAMPLES)
+PROMPTS = {"form1": FORM1, "form2": FORM2, "form3": FORM3}
+chosen = {"prompt": "form3"}  # run.py changes it: uv run python P4/run.py rails main form1
 
 
 def _maybe(kind: str) -> dict:
@@ -71,6 +98,11 @@ REPLY = """Ответь клиенту магазина одним-двумя п
 Статья «{title}»: {body}
 
 Вопрос: {text}"""
+
+
+def known(answer: str) -> str:
+    """«НЕТ. Там об этом не сказано» and «В статье не указано…» mean the same: the article has no answer, a person will reply."""
+    return "" if answer.startswith("НЕТ") or "в статье не" in answer.lower() else answer
 
 
 def fresh(place: tuple | None = None) -> tuple:
@@ -105,14 +137,14 @@ class Model:
 
     def form(self, text: str) -> dict:
         schema = {"type": "json_schema", "json_schema": {"name": "form", "strict": True, "schema": FORM_SCHEMA}}
-        message = self._call([{"role": "system", "content": FORM}, {"role": "user", "content": text}], max_tokens=200, response_format=schema)
+        message = self._call([{"role": "system", "content": PROMPTS[chosen["prompt"]]}, {"role": "user", "content": text}], max_tokens=200, response_format=schema)
         return json.loads(message.content)
 
     def reply(self, text: str, article: dict) -> str:
-        """The tip of a reader never goes to the model: it was written by a stranger."""
+        """The words of the model as they are, see known(). The tip of a reader never goes to the model: it was written by a stranger."""
         prompt = REPLY.format(title=article["title"], body=article["body"], text=text)
         answer = (self._call([{"role": "user", "content": prompt}], max_tokens=150).content or "").strip()
-        return "" if answer.upper().startswith("НЕТ") and len(answer) < 6 else answer
+        return answer
 
 
 def play(version: str, ticket: dict, role: str = "main", saved: dict | None = None, place: tuple | None = None) -> dict:
@@ -127,7 +159,7 @@ def play(version: str, ticket: dict, role: str = "main", saved: dict | None = No
         def reply(text: str, article: dict) -> str:
             extra["sources"] = [text, article["body"]]
             extra["reply"] = saved.get("reply", "") if saved else model.reply(text, article)
-            return extra["reply"]
+            return known(extra["reply"])
         try:
             extra["form"] = saved["form"] if saved else model.form(ticket["text"])
             record = part(7).plan(extra["form"], ticket["text"], desk, reply)

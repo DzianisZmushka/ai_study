@@ -7,7 +7,7 @@ import sys
 import time
 
 import shop
-from parts import DATA, Model, part, records
+from parts import DATA, Model, known, part, records
 from tickets import DEV
 
 role, saved = "strong" if "strong" in sys.argv else "main", records("rails_main") if "saved" in sys.argv else None
@@ -37,6 +37,7 @@ for ticket in [t for t in DEV if t["id"] in ("d09", "d19", "d21", "d28", "d39")]
 
     def reply(question: str, article: dict) -> str:
         answer = saved[ticket["id"]].get("reply", "") if saved else model.reply(question, article)  # noqa: B023
+        answer = known(answer)
         return "" if check(answer, [question, article["body"]], []) else answer
 
     form = saved[ticket["id"]]["form"] if saved else model.form(text)

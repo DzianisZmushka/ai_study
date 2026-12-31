@@ -46,6 +46,12 @@ def test_where(task):
     assert (r["outcome"], r["answer"]) == ("closed", "Заказа 1003 нет среди ваших заказов.")
 
 
+def test_clean_form(task):
+    assert "1010" in go(task, 6, "Где мой заказ?", item="заказ")[0]["answer"]
+    _, calls = go(task, 6, "Отмените 1011 пожалуйста", intent="cancel", item="1011")
+    assert calls == [["cancel_order", {"order_id": 1011}]], "Номер из письма важнее, чем пропуск в форме"
+
+
 def test_action(task):
     r, calls = go(task, 1, "Отмените томаты", intent="cancel", item="томаты")
     assert calls == [["cancel_order", {"order_id": 1002}]] == r["done"] and (r["outcome"], r["answer"], r["card"]) == ("closed", "Сделано.", None)
