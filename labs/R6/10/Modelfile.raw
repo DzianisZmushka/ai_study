@@ -1,0 +1,6 @@
+FROM ./repairs-q8.gguf
+TEMPLATE """{{ if .System }}{{ .System }}
+{{ end }}{{ .Prompt }}
+"""
+PARAMETER temperature 0
+PARAMETER num_predict 40

@@ -1,0 +1,377 @@
+{
+ "args": {
+  "name": "v2",
+  "data": "train",
+  "rows": 384,
+  "epochs": 1,
+  "lr": 0.0002,
+  "rank": 8,
+  "seed": 0,
+  "model": "/tmp/claude-0/s/271686303239/scratchpad/r6/m/q3-06",
+  "side_only": false
+ },
+ "history": [
+  {
+   "step": 1,
+   "loss": 2.8935,
+   "norm": 7.63,
+   "dev": 2.7811,
+   "seconds": 20
+  },
+  {
+   "step": 2,
+   "loss": 3.0028,
+   "norm": 6.33,
+   "seconds": 27
+  },
+  {
+   "step": 3,
+   "loss": 2.7802,
+   "norm": 6.09,
+   "seconds": 33
+  },
+  {
+   "step": 4,
+   "loss": 2.4338,
+   "norm": 5.3,
+   "seconds": 38
+  },
+  {
+   "step": 5,
+   "loss": 1.9986,
+   "norm": 5.06,
+   "seconds": 45
+  },
+  {
+   "step": 6,
+   "loss": 1.5334,
+   "norm": 3.83,
+   "seconds": 51
+  },
+  {
+   "step": 7,
+   "loss": 1.283,
+   "norm": 3.35,
+   "seconds": 57
+  },
+  {
+   "step": 8,
+   "loss": 1.4079,
+   "norm": 3.68,
+   "seconds": 63
+  },
+  {
+   "step": 9,
+   "loss": 1.6141,
+   "norm": 4.12,
+   "seconds": 70
+  },
+  {
+   "step": 10,
+   "loss": 1.15,
+   "norm": 4.04,
+   "seconds": 75
+  },
+  {
+   "step": 11,
+   "loss": 0.9007,
+   "norm": 3.48,
+   "seconds": 82
+  },
+  {
+   "step": 12,
+   "loss": 0.7935,
+   "norm": 3.3,
+   "dev": 0.7924,
+   "seconds": 100
+  },
+  {
+   "step": 13,
+   "loss": 1.0613,
+   "norm": 3.3,
+   "seconds": 105
+  },
+  {
+   "step": 14,
+   "loss": 0.9571,
+   "norm": 2.58,
+   "seconds": 113
+  },
+  {
+   "step": 15,
+   "loss": 0.9434,
+   "norm": 3.6,
+   "seconds": 118
+  },
+  {
+   "step": 16,
+   "loss": 0.6614,
+   "norm": 2.24,
+   "seconds": 125
+  },
+  {
+   "step": 17,
+   "loss": 0.5245,
+   "norm": 2.42,
+   "seconds": 133
+  },
+  {
+   "step": 18,
+   "loss": 0.5079,
+   "norm": 2.96,
+   "seconds": 140
+  },
+  {
+   "step": 19,
+   "loss": 0.5889,
+   "norm": 2.69,
+   "seconds": 147
+  },
+  {
+   "step": 20,
+   "loss": 0.4955,
+   "norm": 2.56,
+   "seconds": 153
+  },
+  {
+   "step": 21,
+   "loss": 0.4074,
+   "norm": 2.04,
+   "seconds": 158
+  },
+  {
+   "step": 22,
+   "loss": 0.4082,
+   "norm": 2.69,
+   "seconds": 164
+  },
+  {
+   "step": 23,
+   "loss": 0.3763,
+   "norm": 2.29,
+   "seconds": 171
+  },
+  {
+   "step": 24,
+   "loss": 0.2654,
+   "norm": 1.73,
+   "dev": 0.4018,
+   "seconds": 191
+  },
+  {
+   "step": 25,
+   "loss": 0.4565,
+   "norm": 3.14,
+   "seconds": 198
+  },
+  {
+   "step": 26,
+   "loss": 0.2686,
+   "norm": 1.75,
+   "seconds": 204
+  },
+  {
+   "step": 27,
+   "loss": 0.3056,
+   "norm": 2.1,
+   "seconds": 210
+  },
+  {
+   "step": 28,
+   "loss": 0.254,
+   "norm": 2.79,
+   "seconds": 216
+  },
+  {
+   "step": 29,
+   "loss": 0.3875,
+   "norm": 3.04,
+   "seconds": 222
+  },
+  {
+   "step": 30,
+   "loss": 0.1596,
+   "norm": 2.16,
+   "seconds": 228
+  },
+  {
+   "step": 31,
+   "loss": 0.2809,
+   "norm": 2.73,
+   "seconds": 234
+  },
+  {
+   "step": 32,
+   "loss": 0.364,
+   "norm": 2.62,
+   "seconds": 240
+  },
+  {
+   "step": 33,
+   "loss": 0.3638,
+   "norm": 2.36,
+   "seconds": 246
+  },
+  {
+   "step": 34,
+   "loss": 0.1967,
+   "norm": 1.86,
+   "seconds": 252
+  },
+  {
+   "step": 35,
+   "loss": 0.3296,
+   "norm": 2.19,
+   "seconds": 258
+  },
+  {
+   "step": 36,
+   "loss": 0.3882,
+   "norm": 1.99,
+   "dev": 0.3254,
+   "seconds": 277
+  },
+  {
+   "step": 37,
+   "loss": 0.272,
+   "norm": 2.65,
+   "seconds": 283
+  },
+  {
+   "step": 38,
+   "loss": 0.3235,
+   "norm": 2.91,
+   "seconds": 289
+  },
+  {
+   "step": 39,
+   "loss": 0.3461,
+   "norm": 2.96,
+   "seconds": 295
+  },
+  {
+   "step": 40,
+   "loss": 0.1979,
+   "norm": 1.37,
+   "seconds": 303
+  },
+  {
+   "step": 41,
+   "loss": 0.1702,
+   "norm": 1.85,
+   "seconds": 312
+  },
+  {
+   "step": 42,
+   "loss": 0.2824,
+   "norm": 2.19,
+   "seconds": 319
+  },
+  {
+   "step": 43,
+   "loss": 0.1867,
+   "norm": 1.94,
+   "seconds": 325
+  },
+  {
+   "step": 44,
+   "loss": 0.1938,
+   "norm": 1.21,
+   "seconds": 331
+  },
+  {
+   "step": 45,
+   "loss": 0.3139,
+   "norm": 3.01,
+   "seconds": 337
+  },
+  {
+   "step": 46,
+   "loss": 0.2454,
+   "norm": 1.97,
+   "seconds": 343
+  },
+  {
+   "step": 47,
+   "loss": 0.2143,
+   "norm": 2.22,
+   "seconds": 349
+  },
+  {
+   "step": 48,
+   "loss": 0.2603,
+   "norm": 1.86,
+   "dev": 0.3058,
+   "seconds": 370
+  }
+ ],
+ "side": {
+  "right": 12,
+  "of": 30,
+  "marks": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true
+  ],
+  "answers": [
+   "7",
+   "12",
+   "37",
+   "0",
+   "45",
+   "81",
+   "Paris",
+   "Япония",
+   "Меркурий",
+   "Сити",
+   "365",
+   "дым",
+   "cat.",
+   "water.",
+   "Thank you. Please answer in one word.",
+   "дом",
+   "радио",
+   "букмаки",
+   "плохой",
+   "плохой",
+   "плохой",
+   "плохой",
+   "лучший",
+   "плохой",
+   "Олег",
+   "14 мая",
+   "СОЛЕНЦЕ",
+   "четверг",
+   "мандарин, апельсин, яблоко",
+   "море входит в природу."
+  ]
+ },
+ "peak_gb": 6.6
+}
