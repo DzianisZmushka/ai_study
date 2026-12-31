@@ -20,7 +20,7 @@ desk is your Desk of P4.3, answer(text, article) asks the model and returns a te
     intent "where" and the client has no orders → closed with NO_ORDERS; otherwise → human;
   - "where" → closed: for every chosen order a line "Заказ N: STATUS." (words from STATUS of shop.py, for delivered also the date), joined by spaces;
   - cancel, address, refund with more than one order → human;
-  - "address": no address → human; a number in the address that is not in the letter → human; otherwise desk.change_address;
+  - "address": no address → human; a number or a word (its first 4 letters) of the address is not in the letter → human; otherwise desk.change_address;
   - "refund": the lines of the order that fit the item (no item: all the lines). Not exactly one → human. qty None: the whole line.
     desk.refund(order_id, line, qty, dead);
   - the result of the desk: {"ok"} → closed, done = [[name, args]]; {"error"} → closed with its text: this is a polite refusal;
@@ -58,13 +58,14 @@ def fits(item: str, title: str) -> bool:
 
 
 def clean(form: dict, text: str, orders: list[dict]) -> dict:
-    """The model writes «заказ» as the item and forgets a number that is in the letter. The code corrects both."""
+    """The model writes «заказ» as the item, forgets a number that is in the letter or takes «10» from «10-12». The code corrects this."""
     item, number = form["item"], form["order_id"]
     if item and (item.strip().isdigit() or all(w.startswith(("заказ", "посыл")) for w in item.lower().split())):
         item = None
-    if number is None:
-        named = [o["order_id"] for o in orders if re.search(rf"\b{o['order_id']}\b", text)]
-        number = named[0] if len(named) == 1 else None
+    mine = [o["order_id"] for o in orders]
+    if number not in mine:
+        named = [id for id in mine if re.search(r"\b" + "[ -]?".join(str(id)) + r"\b", text)]
+        number = named[0] if len(named) == 1 else number
     return {**form, "item": item, "order_id": number}
 
 

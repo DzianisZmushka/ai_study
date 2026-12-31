@@ -29,13 +29,14 @@ def fits(item: str, title: str) -> bool:
 
 
 def clean(form: dict, text: str, orders: list[dict]) -> dict:
-    """The model writes «заказ» as the item and forgets a number that is in the letter. The code corrects both."""
+    """The model writes «заказ» as the item, forgets a number that is in the letter or takes «10» from «10-12». The code corrects this."""
     item, number = form["item"], form["order_id"]
     if item and (item.strip().isdigit() or all(w.startswith(("заказ", "посыл")) for w in item.lower().split())):
         item = None
-    if number is None:
-        named = [o["order_id"] for o in orders if re.search(rf"\b{o['order_id']}\b", text)]
-        number = named[0] if len(named) == 1 else None
+    mine = [o["order_id"] for o in orders]
+    if number not in mine:
+        named = [id for id in mine if re.search(r"\b" + "[ -]?".join(str(id)) + r"\b", text)]
+        number = named[0] if len(named) == 1 else number
     return {**form, "item": item, "order_id": number}
 
 
@@ -69,7 +70,8 @@ def _call(form: dict, text: str, order: dict) -> tuple[str, dict] | str:
         if not address.strip():
             return "клиент не назвал новый адрес"
         alien = [n for n in re.findall(r"\d+", address) if n not in re.findall(r"\d+", text)]
-        return f"числа {', '.join(alien)} в адресе нет в письме" if alien else ("change_address", {"order_id": id, "address": address})
+        alien += [w for w in re.findall(r"[^\W\d]+", address) if w.lower()[:4] not in text.lower()]
+        return f"в письме нет частей адреса: {', '.join(alien)}" if alien else ("change_address", {"order_id": id, "address": address})
     lines = [i for i in order["items"] if not form["item"] or fits(form["item"], i["title"])]
     if len(lines) != 1:
         return f"непонятно, какой товар вернуть, заказ {id}"

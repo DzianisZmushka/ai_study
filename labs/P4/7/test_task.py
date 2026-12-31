@@ -48,6 +48,7 @@ def test_where(task):
 
 def test_clean_form(task):
     assert "1010" in go(task, 6, "Где мой заказ?", item="заказ")[0]["answer"]
+    assert "1012" in go(task, 7, "Где заказ №10-12?", order_id=10)[0]["answer"]
     _, calls = go(task, 6, "Отмените 1011 пожалуйста", intent="cancel", item="1011")
     assert calls == [["cancel_order", {"order_id": 1011}]], "Номер из письма важнее, чем пропуск в форме"
 
@@ -80,6 +81,7 @@ def test_refusal_and_person(task):
     (1, "По другому адресу можно?", {"intent": "address"}),
     (4, "Везите в Серпухов, Лесная 8", {"intent": "address", "address": "Серпухов, Лесная 18"}),
     (4, "Везите в Серпухов, Лесная 18", {"intent": "address", "address": "Серпухов, Лесная 1"}),
+    (14, "1021 везите в Псков, Речная 9", {"intent": "address", "order_id": 1021, "address": "Псковская область, Речная, д. 9"}),
     (1, "Верните деньги за 1001", {"intent": "refund", "order_id": 1001}),
     (5, "Где моя лейка?", {"intent": "where", "item": "лейка"}),
     (1, "Верните деньги за лопату", {"intent": "refund", "item": "лопата"}),
