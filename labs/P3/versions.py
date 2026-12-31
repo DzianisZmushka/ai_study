@@ -6,7 +6,10 @@
  v4  + the mart instead of the dirty base (the words are shorter: the rules are inside)
  v5  + a way out: the model may answer ОТКАЗ
  v6  the model does not write SQL: it picks words from layer.json, the code writes SQL
+ v7  v6 + the form has no year and month in filters: the period lives only in "from" and "to"
+ v8  v7 + six solved examples
 """
+import copy
 import json
 import sqlite3
 
@@ -70,6 +73,26 @@ from, to — первый и последний месяц, вида 2025-01; г
 top — сколько первых строк нужно, 0 — все. order — desc от большего, asc от меньшего.
 Чего в вопросе нет, не добавляй."""
 
+# --- v7: the prompt already asked not to write years and months into filters. Now the form does not allow it.
+REQUEST_7 = copy.deepcopy(REQUEST)
+REQUEST_7["properties"]["filters"]["items"]["properties"]["name"]["enum"] = [n for n in NAMES if n not in ("год", "месяц")]
+
+
+# --- v8: solved examples. None of them is a question of the benchmark.
+def example(metric, by=(), first="", last="", top=0, order="desc", **filters) -> str:
+    items = [{"name": name.replace("_", " "), "value": value} for name, value in filters.items()]
+    return json.dumps({"metric": metric, "by": list(by), "filters": items, "from": first, "to": last, "top": top, "order": order}, ensure_ascii=False)
+
+
+EXAMPLES = [
+    ("Сколько услуг оказали в апреле 2024?", example("услуги", first="2024-04", last="2024-04")),
+    ("Выручка от пациентов с рекламы в Новосибирске за второе полугодие 2024", example("выручка", first="2024-07", last="2024-12", источник="реклама", город="Новосибирск")),
+    ("Оплаты картой по месяцам", example("оплаты", ["месяц"], "2025-01", "2025-12", способ_оплаты="карта")),
+    ("Пять врачей, у которых записи отменяли реже всего", example("отмены", ["врач"], "2025-01", "2025-12", 5, "asc")),
+    ("Хорошо ли мы сработали?", example("не назван")),
+    ("Сколько потратили на рекламу?", example("нет в данных")),
+]
+
 
 def by_words(messages, model, run) -> dict:
     text = model(messages)
@@ -92,7 +115,7 @@ def by_words(messages, model, run) -> dict:
 
 def system(name: str, model):
     """name of a version, model(messages, **params) → text. Returns ask(question) → outcome."""
-    if name == "v6":
+    if name in ("v6", "v7", "v8"):
         file = mart()
 
         def run(sql, params):  # the SQL is ours, the file is only read
@@ -101,8 +124,9 @@ def system(name: str, model):
             result = [c[0] for c in cursor.description], cursor.fetchall()
             db.close()
             return result
-        shape = {"type": "json_schema", "json_schema": {"name": "request", "strict": True, "schema": REQUEST}}
-        return lambda question: by_words([{"role": "system", "content": WORDS}, {"role": "user", "content": question}],
+        shape = {"type": "json_schema", "json_schema": {"name": "request", "strict": True, "schema": REQUEST if name == "v6" else REQUEST_7}}
+        shown = [{"role": role, "content": text} for pair in EXAMPLES for role, text in zip(("user", "assistant"), pair)] if name == "v8" else []
+        return lambda question: by_words([{"role": "system", "content": WORDS}, *shown, {"role": "user", "content": question}],
                                          lambda m: model(m, response_format=shape), run)
     number, dirty = int(name[1:]), name in ("v1", "v2", "v3")
     file = raw() if dirty else mart()
