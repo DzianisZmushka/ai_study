@@ -5371,7 +5371,7 @@
  },
  "R6.10": {
   "title": "Экспорт в GGUF и запуск в Ollama",
-  "cheat": "```text\nadapter → merge with the 16-bit base → convert_hf_to_gguf.py --outtype q8_0 → Modelfile → ollama create\nQ4: --outtype f16, then llama-quantize f16.gguf q4.gguf Q4_K_M\n```\n\n- Один и тот же набор после каждого шага. Упало — ошибка в последнем шаге.\n- Шаблон лежит внутри GGUF. Свой `TEMPLATE` — только при нужде.\n- `ollama show repairs --modelfile` показывает, что используется на деле.\n- Модель меньше 1 млрд: начни с Q8.\n- Рядом с файлом храни имя базы, адаптер, набор и его результат.",
+  "cheat": "```text\nadapter → merge with the 16-bit base → convert_hf_to_gguf.py --outtype q8_0 → Modelfile → ollama create\nQ4: --outtype f16, then llama-quantize f16.gguf q4.gguf Q4_K_M\n```\n\n- Один и тот же набор после каждого шага. Упало — ошибка в последнем шаге.\n- Шаблон лежит внутри GGUF. Свой `TEMPLATE` не пиши.\n- `ollama show repairs`, строка `template source`: какой шаблон работает на деле.\n- Модель меньше 1 млрд: начни с f16 и Q8, Q4 — только после замера.\n- Рядом с файлом храни имя базы, адаптер, набор и его результат.",
   "cards": [
    {
     "q": "Почему адаптер сливают с базой в 16 битах?",
@@ -5379,7 +5379,7 @@
    },
    {
     "q": "Где лежит chat template дообученной модели?",
-    "a": "Внутри GGUF. Строка TEMPLATE в Modelfile его заменяет."
+    "a": "Внутри GGUF. Строку TEMPLATE в Modelfile Ollama может молча пропустить, поэтому смотри template source в ollama show."
    },
    {
     "q": "В Python модель хороша, а в Ollama болтает. Что проверить?",
