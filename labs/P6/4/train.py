@@ -3,10 +3,12 @@
   uv run --group finetune python P6/4/train.py v1 --data simple              # 384 rows, 48 steps
   uv run --group finetune python P6/4/train.py v2 --data train
   uv run --group finetune python P6/4/train.py v3 --data train --epochs 2
-  uv run --group finetune python P6/4/train.py v4 --data ../out/train        # your own rows: P6/2/task.py save
+  uv run --group finetune python P6/4/train.py v4 --data ../out/big --rows 1600             # rows of P6/2/generate.py big=1600
+  uv run --group finetune python P6/4/train.py v5 --data ../out/big --rows 1600 --epochs 2
+  uv run --group finetune python P6/4/train.py v6 --data ../out/train        # your own rows: P6/2/task.py save
   uv run --group finetune python P6/4/train.py base --side-only              # other skills of the model before training
 
-The adapter and report.json go to P6/out/<name>, the answers to P6/out/runs/<name>-short.json. Needs about 6 GB of free RAM.
+The adapter and report.json go to P6/out/<name>, the answers to P6/out/runs/<name>-short.json. Needs about 7 GB of free RAM.
 """
 import argparse
 import json

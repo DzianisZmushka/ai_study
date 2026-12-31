@@ -47,13 +47,13 @@ def process(lines: list[str], answer: Callable, done: dict, write: Callable) -> 
 
 if __name__ == "__main__":
     from common.llm import ask
-    from P6.parts import messages
+    from P6.parts import build_of, messages
 
     source, target = Path(sys.argv[1]), Path(sys.argv[2])
     model = sys.argv[3] if len(sys.argv) > 3 else "fasteners"
     how = "short" if model.startswith("fasteners") else "few"
     target.parent.mkdir(parents=True, exist_ok=True)
-    journal = target.with_suffix(f".{model.replace(':', '_')}.jsonl")
+    journal = target.with_suffix(f".{model.replace(':', '_')}.{build_of(model)}.jsonl")  # a new build of the model starts a new journal
     old = []
     for line in journal.read_text(encoding="utf-8", errors="replace").splitlines() if journal.exists() else []:
         try:

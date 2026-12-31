@@ -1,7 +1,7 @@
 """What did the training really change? The model answer.
 
-    uv run python P6/5/compare.py v2        # your functions on the real answers: rules, prompt, trained model
-    uv run python P6/5/compare.py v2 test   # once, when the choice is made
+    uv run python P6/5/compare.py v5        # your functions on the real answers: rules, prompt, trained model
+    uv run python P6/5/compare.py v5 test   # once, when the choice is made
 
 pairs(rows, before, after): rows are {"text", "card", "tag"}, before and after are dicts {text: answer}. Returns
   {"fixed": texts wrong → right, "broken": texts right → wrong, "p": the chance of such a split if both are equally good}

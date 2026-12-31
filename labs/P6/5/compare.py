@@ -1,7 +1,7 @@
 """A trained model against its rivals on the same lines. No model is called: the answers are saved by run.py and train.py.
 
-  uv run python P6/5/compare.py v2            # dev, functions of your task.py
-  uv run python P6/5/compare.py v2 test solution
+  uv run python P6/5/compare.py v5            # dev, functions of your task.py
+  uv run python P6/5/compare.py v5 test solution
 """
 import json
 import sys
@@ -13,7 +13,7 @@ from P6.parts import DATA, OUT, load, right  # noqa: E402
 from P6.table import runs  # noqa: E402
 
 words = [a for a in sys.argv[1:] if a not in ("test", "solution")]
-name = words[0] if words else "v2"
+name = words[0] if words else "v5"
 task = import_module("P6.5.solution" if "solution" in sys.argv else "P6.5.task")
 gate = import_module("P6.3.solution")
 part = "test" if "test" in sys.argv else "dev"

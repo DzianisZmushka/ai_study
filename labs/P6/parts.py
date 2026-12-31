@@ -11,6 +11,7 @@ The company is invented. Its rules (the same rules are in LONG below, a person g
 import json
 import re
 from pathlib import Path
+from urllib.request import urlopen
 
 DATA = Path(__file__).parent / "data"
 OUT = Path(__file__).parent / "out"  # adapters, GGUF, your own runs: not for git
@@ -62,6 +63,18 @@ def load(name: str, folder: Path = DATA) -> list[dict]:
 def save(rows: list[dict], file: Path) -> None:
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+
+
+def build_of(model: str) -> str:
+    """The first 8 signs of the digest of a model in Ollama. A model made again under the same name gets another one. "" if there is nobody to ask."""
+    from common.llm import load_profile, resolve_model
+    try:
+        with urlopen(load_profile().base_url.removesuffix("/v1") + "/api/tags", timeout=5) as page:
+            digests = {m["name"]: m["digest"][:8] for m in json.load(page)["models"]}
+    except (OSError, ValueError, KeyError):
+        return ""
+    tag = resolve_model(model)
+    return digests.get(tag if ":" in tag else f"{tag}:latest", "")
 
 
 def fields(answer: str) -> list[str]:
