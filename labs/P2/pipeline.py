@@ -14,14 +14,14 @@ STRICT = """Ты помощник сотрудников компании «Ры
 Если в источниках нет ответа, напиши только: «В документах этого нет»."""
 
 NAIVE = {"chunk": "500", "words": False, "candidates": 0, "k": 4, "prompt": SIMPLE, "check": False, "rights": False}
-SEARCH = {**NAIVE, "chunk": "headings", "candidates": 10}
+SEARCH = {**NAIVE, "chunk": "headings", "words": True, "candidates": 10}  # what the experiments of P2.5 chose
 VERSIONS = {
     "naive": NAIVE,
     "headings": {**NAIVE, "chunk": "headings"},
     "hybrid": {**NAIVE, "chunk": "headings", "words": True},
-    "hybrid+rerank": {**NAIVE, "chunk": "headings", "words": True, "candidates": 10},
-    "rerank": SEARCH,
-    "rerank20": {**SEARCH, "candidates": 20},
+    "rerank": {**NAIVE, "chunk": "headings", "candidates": 10},
+    "rerank20": {**NAIVE, "chunk": "headings", "candidates": 20},
+    "hybrid+rerank": SEARCH,
     "strict": {**SEARCH, "prompt": STRICT, "check": True},
     "rights": {**SEARCH, "prompt": STRICT, "check": True, "rights": True},
 }
