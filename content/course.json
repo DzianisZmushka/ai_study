@@ -1295,7 +1295,8 @@
         "E8.11",
         "E8.12"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 3
       },
       {
        "id": "P4.2",
@@ -1305,7 +1306,8 @@
        "deps": [
         "P4.1"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 5
       },
       {
        "id": "P4.3",
@@ -1315,7 +1317,8 @@
        "deps": [
         "P4.2"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 5
       },
       {
        "id": "P4.4",
@@ -1325,7 +1328,8 @@
        "deps": [
         "P4.3"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 5
       },
       {
        "id": "P4.5",
@@ -1335,7 +1339,8 @@
        "deps": [
         "P4.4"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 5
       },
       {
        "id": "P4.6",
@@ -1345,7 +1350,8 @@
        "deps": [
         "P4.5"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 5
       },
       {
        "id": "P4.7",
@@ -1355,7 +1361,8 @@
        "deps": [
         "P4.6"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 5
       },
       {
        "id": "P4.8",
@@ -1366,7 +1373,8 @@
         "E9.2",
         "P4.7"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 6
       },
       {
        "id": "P4.9",
@@ -1376,7 +1384,8 @@
        "deps": [
         "P4.8"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 5
       },
       {
        "id": "P4.10",
@@ -1386,7 +1395,8 @@
        "deps": [
         "P4.9"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 4
       },
       {
        "id": "P4.11",
@@ -1396,7 +1406,8 @@
        "deps": [
         "P4.10"
        ],
-       "ready": false
+       "ready": true,
+       "parts": 2
       }
      ]
     },
