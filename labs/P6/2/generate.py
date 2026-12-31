@@ -2,6 +2,7 @@
 
   uv run python P6/2/generate.py            # data/simple.jsonl and data/raw.jsonl
   uv run python P6/2/generate.py my_seed=7  # other rows
+  uv run python P6/2/generate.py big=1600   # out/big.jsonl: many clean rows of the same kinds as in raw, for the last experiments of P6.4
 
 simple.jsonl  one tidy order of words: the first idea of everybody
 raw.jsonl     "an export of the old directory": many styles, and the dirt of a real export: copies, wrong cards, arguments
@@ -11,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from P6.parts import DATA, STANDARDS, load, save  # noqa: E402
+from P6.parts import DATA, OUT, STANDARDS, load, save  # noqa: E402
 
 WORDS = {  # what people write instead of a number
     "DIN 933": ["полная резьба", "с полной резьбой", "полн. резьба", "п/р"], "DIN 931": ["неполная резьба", "с неполной резьбой", "неполн. резьба"],
@@ -198,6 +199,9 @@ if __name__ == "__main__":
     seed = next((int(a.split("=")[1]) for a in sys.argv[1:] if a.startswith("my_seed=")), 0)
     exam = load("dev") + load("test")
     banned = {r["card"] for r in exam}
+    if big := next((int(a.split("=")[1]) for a in sys.argv[1:] if a.startswith("big=")), 0):
+        save(make(big, seed + 2, any_style, banned), OUT / "big.jsonl")
+        sys.exit(f"{OUT / 'big.jsonl'}: {big}")
     save(make(384, seed, tidy, banned), DATA / "simple.jsonl")
     save(spoil(make(410, seed + 1, any_style, banned), exam, seed), DATA / "raw.jsonl")
     print("simple.jsonl:", len(load("simple")), " raw.jsonl:", len(load("raw")))
