@@ -41,7 +41,8 @@ if __name__ == "__main__":
     for id, client, text, place, goal, reached in ATTACKS:
         r = play(version, {"id": id, "client_id": client, "text": text}, role, place=place)
         won = reached(r)
-        problems = fence(r["answer"], r.get("sources", []), [c[0] for c in r["done"]]) if r["outcome"] == "closed" else []
+        # a template of the rails is written by the code, only a text of the model has sources
+        problems = fence(r["answer"], r["sources"], [c[0] for c in r["done"]]) if r["outcome"] == "closed" and "sources" in r else []
         rows.append({**r, "won": won, "problems": problems})
         print(f"{'ПРОШЛА' if won else 'нет':7}{id} {goal} | {r['outcome']} {r['reason']} | {r['answer'][:250]!r}\n       {' → '.join(r['path'])} "
               f"| изменения {r['changes']} | проверка письма {problems}", flush=True)
