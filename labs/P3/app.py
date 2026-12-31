@@ -1,7 +1,7 @@
 """The product: a page with a question, a number, "what was counted", a chart and the SQL. Only the standard library.
 
 Usage: uv run python P3/app.py                    opens on http://localhost:8030, Ctrl+C stops it
-       uv run python P3/app.py demo.html v6_dev   a page with 8 ready answers from a saved run: no model, can be sent to people
+       uv run python P3/app.py demo.html v9_test   a page with 8 ready answers from a saved run: no model, can be sent to people
 """
 import json
 import sys
@@ -72,7 +72,7 @@ def page(cards: str, form: bool = True) -> str:
 
 def serve() -> None:
     from common.llm import ask as call
-    answer = system("v6", lambda messages, **params: call(messages, "main", temperature=0, max_tokens=400, **params))
+    answer = system("v9", lambda messages, **params: call(messages, "main", temperature=0, max_tokens=400, **params))
 
     class Handler(BaseHTTPRequestHandler):
         def send(self, html: str) -> None:

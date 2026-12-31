@@ -8,9 +8,11 @@
  v6  the model does not write SQL: it picks words from layer.json, the code writes SQL
  v7  v6 + the form has no year and month in filters: the period lives only in "from" and "to"
  v8  v7 + six solved examples
+ v9  v8 + the code drops a filter with a value that is not in the question
 """
 import copy
 import json
+import re
 import sqlite3
 
 from parts import LAYER, TODAY, load, mart, raw
@@ -93,15 +95,31 @@ EXAMPLES = [
     ("Сколько потратили на рекламу?", example("нет в данных")),
 ]
 
+# --- v9: the filled form is a claim of the model. The code compares the filters with the question.
+ALSO = {"Санкт-Петербург": ["питер", "спб"], "стоматолог": ["зубн", "стоматолог"], "врач УЗИ": ["узи"], "наличные": ["нал"], "Чистка зубов": ["чист"], "Лечение кариеса": ["кариес"]}
 
-def by_words(messages, model, run) -> dict:
+
+def named(value: str, question: str) -> bool:
+    """Is the value in the question? The end of a Russian word changes, so the beginnings are compared: Озерки — "в Озерках"."""
+    words, question = re.findall(r"\w+", value.lower()), question.lower()
+    found = lambda start: re.search(rf"\b{re.escape(start)}", question)  # noqa: E731
+    return bool(words) and all(found(w[:max(4, len(w) - 2)]) for w in words) or any(found(s) for s in ALSO.get(value, []))
+
+
+def checked(filters: dict, question: str) -> dict:
+    """Only the values that a person has named. An empty value is no filter."""
+    kept = {name: [v for v in values if named(v, question)] for name, values in filters.items()}
+    return {name: values for name, values in kept.items() if values}
+
+
+def by_words(messages, model, run, check: bool = False) -> dict:
     text = model(messages)
     outcome = {"status": "refuse", "sql": "", "columns": [], "rows": [], "error": "", "reason": "", "text": text}
     request = json.loads(text)
     filters = {}
     for item in request["filters"]:
         filters.setdefault(item["name"], []).append(item["value"])
-    request["filters"] = filters
+    request["filters"] = checked(filters, messages[-1]["content"]) if check else filters
     outcome["request"] = request
     if request["metric"] in STOP:
         return outcome | {"reason": STOP[request["metric"]]}
@@ -115,7 +133,7 @@ def by_words(messages, model, run) -> dict:
 
 def system(name: str, model):
     """name of a version, model(messages, **params) → text. Returns ask(question) → outcome."""
-    if name in ("v6", "v7", "v8"):
+    if name in ("v6", "v7", "v8", "v9"):
         file = mart()
 
         def run(sql, params):  # the SQL is ours, the file is only read
@@ -125,9 +143,9 @@ def system(name: str, model):
             db.close()
             return result
         shape = {"type": "json_schema", "json_schema": {"name": "request", "strict": True, "schema": REQUEST if name == "v6" else REQUEST_7}}
-        shown = [{"role": role, "content": text} for pair in EXAMPLES for role, text in zip(("user", "assistant"), pair)] if name == "v8" else []
+        shown = [{"role": role, "content": text} for pair in EXAMPLES for role, text in zip(("user", "assistant"), pair)] if name in ("v8", "v9") else []
         return lambda question: by_words([{"role": "system", "content": WORDS}, *shown, {"role": "user", "content": question}],
-                                         lambda m: model(m, response_format=shape), run)
+                                         lambda m: model(m, response_format=shape), run, check=name == "v9")
     number, dirty = int(name[1:]), name in ("v1", "v2", "v3")
     file = raw() if dirty else mart()
     parts = [f"Ты пишешь запросы к базе SQLite сети клиник. {CALENDAR}\n\nТаблицы:\n{schema(file)}"]

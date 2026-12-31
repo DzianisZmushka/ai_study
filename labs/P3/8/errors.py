@@ -1,6 +1,6 @@
 """Where the version with words misunderstood the questions. A saved run, no model.
 
-Usage: uv run python P3/8/errors.py v6 [dev|test]
+Usage: uv run python P3/8/errors.py v9 [dev|test]
 """
 import json
 import sys

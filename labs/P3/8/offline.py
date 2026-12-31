@@ -20,7 +20,7 @@ with step.only_local():
         print("ограждение не работает: соединение с example.com открылось")
     except step.Outside as error:
         print("ограждение работает:", error)
-    ask = system("v6", lambda messages, **params: call(messages, "main", temperature=0, max_tokens=400, **params))
+    ask = system("v9", lambda messages, **params: call(messages, "main", temperature=0, max_tokens=400, **params))
     for question in ("Выручка по филиалам за 2025 год", "Какая прибыль за 2025 год?", "Выручка филиала в Казани за 2025 год"):
         started = time.perf_counter()
         outcome = ask(question)
