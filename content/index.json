@@ -5507,11 +5507,11 @@
  },
  "P6.6": {
   "title": "Экспорт и работа офлайн на CPU",
-  "cheat": "```text\nadapter → merge.py → convert_hf_to_gguf.py --outtype q8_0 → ollama create → run.py on the same lines\n```\n\n```python\ntry:    text = data.decode(\"utf-8-sig\")   # with or without BOM\nexcept UnicodeDecodeError: text = data.decode(\"cp1251\")\n```\n\n- Шаблон из библиотеки Ollama не для твоей модели. `TEMPLATE` в Modelfile не пиши.\n- Инструкция в работе совпадает с обучающей до знака.\n- Ответ — сразу в журнал. Сбой — никогда.",
+  "cheat": "```text\nadapter → merge.py → convert_hf_to_gguf.py --outtype q8_0 → ollama create → run.py on the same lines\n```\n\n```python\ntry:    text = data.decode(\"utf-8-sig\")   # with or without BOM\nexcept UnicodeDecodeError: text = data.decode(\"cp1251\")\n```\n\n- Шаблон из библиотеки Ollama не для твоей модели. `TEMPLATE` в Modelfile не пиши.\n- Инструкция в работе совпадает с обучающей до знака.\n- Ответ — сразу в журнал. Сбой — никогда. Новая сборка модели — новый журнал.",
   "cards": [
    {
     "q": "Почему нельзя взять Modelfile базовой модели из библиотеки?",
-    "a": "Её шаблон добавляет к сообщению то, чего не было при обучении. Дообученная модель такой строки не видела."
+    "a": "Её шаблон добавляет к сообщению то, чего не было при обучении. Иногда это безвредно, как у нас, но без замера не узнаешь."
    },
    {
     "q": "Зачем снова мерить качество после экспорта?",

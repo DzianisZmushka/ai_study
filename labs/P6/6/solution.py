@@ -2,6 +2,7 @@
 
     uv run python P6/6/solution.py P6/6/lines.txt P6/out/cards.csv              # needs the model "fasteners" in Ollama (P6.6)
     uv run python P6/6/solution.py P6/6/lines.txt P6/out/cards.csv main         # another model, with the long prompt
+    uv run python P6/6/solution.py P6/6/lines.txt P6/out/cards.csv agree        # a card goes without a person only if the rules of P6.3 agree
 
 decode(data): the text of a file from its bytes. UTF-8 with or without BOM; if the bytes are not UTF-8, it is an old Windows file: cp1251.
   No BOM character may stay in the text.
@@ -52,10 +53,11 @@ def process(lines: list[str], answer: Callable, done: dict, write: Callable) -> 
 
 if __name__ == "__main__":
     from common.llm import ask
-    from P6.parts import build_of, messages
+    from P6.parts import build_of, fields, messages
 
     source, target = Path(sys.argv[1]), Path(sys.argv[2])
-    model = sys.argv[3] if len(sys.argv) > 3 else "fasteners"
+    names = [word for word in sys.argv[3:] if word != "agree"]
+    model = names[0] if names else "fasteners"
     how = "short" if model.startswith("fasteners") else "few"
     target.parent.mkdir(parents=True, exist_ok=True)
     journal = target.with_suffix(f".{model.replace(':', '_')}.{build_of(model)}.jsonl")  # a new build of the model starts a new journal
@@ -73,6 +75,12 @@ if __name__ == "__main__":
 
         rows = process(decode(source.read_bytes()).splitlines(), lambda line: ask(messages(line, how), model, temperature=0, max_tokens=40),
                        {row["line"]: row for row in old}, write)
+    if "agree" in sys.argv:  # the second reader: the rules of P6.3. A card goes without a person only if both read the line in the same way
+        rules = import_module("P6.3.rules").card
+        for row in rows:
+            other = rules(row["line"])
+            if row["status"] == "auto" and fields(other) != fields(row["card"]):
+                row["status"], row["why"] = "человек", f"правила читают иначе: {other}"
     with target.open("w", encoding="utf-8-sig", newline="") as file:  # BOM and ";": Excel opens it with two clicks
         table = csv.DictWriter(file, ["line", "card", "status", "why"], delimiter=";")
         table.writeheader()
